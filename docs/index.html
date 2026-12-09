@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Lab</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e8eaf0; --muted:#9aa3b2; --good:#3ecf8e; --bad:#ff6b6b; --c1:#6ea8fe; --c2:#f5b94a; --c3:#c18bff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { margin:0 0 4px; font-size:24px; } h2 { font-size:17px; margin:32px 0 12px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .banner { background:#2b2412; border:1px solid #5a4a1c; color:#f0d58a; padding:10px 14px; border-radius:8px; margin:16px 0; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h3 { margin:0 0 8px; font-size:14px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .big { font-size:26px; font-weight:700; } .pos { color:var(--good); } .neg { color:var(--bad); }
+  .row { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:4px; }
+  .row b { color:var(--text); font-weight:600; }
+  svg { width:100%; height:auto; display:block; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; margin-top:8px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+  .pred { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:10px; }
+  .pred summary { cursor:pointer; padding:12px 14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; list-style:none; }
+  .pred summary::-webkit-details-marker { display:none; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .tag.hit { color:var(--good); border-color:var(--good); } .tag.miss { color:var(--bad); border-color:var(--bad); }
+  .body { padding:0 14px 14px; font-size:13px; color:var(--muted); }
+  .body p { margin:8px 0; } .body b { color:var(--text); }
+  pre { white-space:pre-wrap; background:#12151b; border:1px solid var(--line); padding:8px; border-radius:6px; font-size:12px; overflow:auto; }
+  .empty { color:var(--muted); font-size:14px; padding:24px; text-align:center; border:1px dashed var(--line); border-radius:10px; }
+  select { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Paper Lab</h1>
+  <div class="sub" id="updated">Loading…</div>
+  <div class="banner" id="notes"></div>
+
+  <h2>Accounts vs benchmark</h2>
+  <div class="card"><div id="chart"></div><div class="legend" id="legend"></div></div>
+  <div class="grid" id="cards" style="margin-top:12px"></div>
+
+  <h2>Prediction journal</h2>
+  <div style="margin-bottom:10px"><label class="sub">Filter: <select id="filter">
+    <option value="all">All</option><option value="open">Open</option><option value="resolved">Resolved</option>
+    <option value="void">Void</option></select></label></div>
+  <div id="preds"></div>
+
+  <h2>Rejected orders (risk layer)</h2>
+  <div id="rejected"></div>
+</main>
+<script>
+const COLORS = ["#6ea8fe", "#f5b94a", "#c18bff", "#3ecf8e", "#ff9f7f"];
+const pct = (x, d=2) => x == null ? "—" : (x * 100).toFixed(d) + "%";
+const cls = x => x == null ? "" : (x >= 0 ? "pos" : "neg");
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function lineChart(seriesList) {
+  const W = 900, H = 320, P = { l: 52, r: 12, t: 12, b: 26 };
+  const all = seriesList.flatMap(s => s.points.map(p => p[1]));
+  const dates = [...new Set(seriesList.flatMap(s => s.points.map(p => p[0])))].sort();
+  if (!all.length) return null;
+  let lo = Math.min(...all), hi = Math.max(...all);
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const x = d => P.l + (dates.indexOf(d) / Math.max(1, dates.length - 1)) * (W - P.l - P.r);
+  const y = v => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4, yy = y(v);
+    const g = document.createElementNS(ns, "line");
+    g.setAttribute("x1", P.l); g.setAttribute("x2", W - P.r); g.setAttribute("y1", yy); g.setAttribute("y2", yy);
+    g.setAttribute("stroke", "#2a2f3a"); svg.appendChild(g);
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", P.l - 6); t.setAttribute("y", yy + 4); t.setAttribute("text-anchor", "end");
+    t.setAttribute("fill", "#9aa3b2"); t.setAttribute("font-size", "11"); t.textContent = "$" + Math.round(v / 1000) + "k";
+    svg.appendChild(t);
+  }
+  [0, Math.floor((dates.length - 1) / 2), dates.length - 1].forEach(i => {
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", x(dates[i])); t.setAttribute("y", H - 6); t.setAttribute("fill", "#9aa3b2");
+    t.setAttribute("font-size", "11"); t.setAttribute("text-anchor", i === 0 ? "start" : i === dates.length - 1 ? "end" : "middle");
+    t.textContent = dates[i]; svg.appendChild(t);
+  });
+  seriesList.forEach(s => {
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", s.points.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" "));
+    path.setAttribute("fill", "none"); path.setAttribute("stroke", s.color); path.setAttribute("stroke-width", "2");
+    if (s.dashed) path.setAttribute("stroke-dasharray", "5 4");
+    svg.appendChild(path);
+  });
+  return svg;
+}
+function render(d) {
+  document.getElementById("updated").textContent = "Last updated " + d.generated_at + " · benchmark " + d.benchmark;
+  document.getElementById("notes").textContent = d.notes.join(" ");
+  const names = Object.keys(d.accounts);
+  const series = names.map((n, i) => ({ name: n, color: COLORS[i % COLORS.length], points: d.accounts[n].series }));
+  series.push({ name: d.benchmark + " (rebased)", color: "#9aa3b2", dashed: true, points: d.benchmark_series });
+  const chart = document.getElementById("chart"); chart.replaceChildren();
+  const svg = lineChart(series.filter(s => s.points.length));
+  chart.appendChild(svg || el("div", { class: "empty" }, "No data yet. Run the daily job."));
+  const legend = document.getElementById("legend"); legend.replaceChildren();
+  series.forEach(s => { const i = el("span"); const dot = el("span", { class: "dot" }); dot.style.background = s.color; i.appendChild(dot); i.appendChild(document.createTextNode(s.name)); legend.appendChild(i); });
+
+  const cards = document.getElementById("cards"); cards.replaceChildren();
+  names.forEach(n => {
+    const a = d.accounts[n], c = el("div", { class: "card" });
+    c.appendChild(el("h3", {}, n));
+    c.appendChild(el("div", { class: "big " + cls(a.total_return) }, pct(a.total_return)));
+    [["Max drawdown", pct(a.max_drawdown)], ["Predictions (resolved)", a.predictions + " (" + a.resolved + ")"],
+     ["Hit rate", pct(a.hit_rate, 0)], ["Avg excess vs " + d.benchmark, pct(a.avg_excess_vs_spy)],
+     ["Avg Brier (0.25 = coin flip)", a.avg_brier == null ? "—" : a.avg_brier.toFixed(3)]].forEach(([k, v]) => {
+      const r = el("div", { class: "row" }); r.appendChild(el("span", {}, k)); r.appendChild(el("b", {}, v)); c.appendChild(r);
+    });
+    cards.appendChild(c);
+  });
+
+  const box = document.getElementById("preds");
+  const f = document.getElementById("filter").value;
+  box.replaceChildren();
+  const list = d.predictions.filter(p => f === "all" || p.status === f);
+  if (!list.length) box.appendChild(el("div", { class: "empty" }, "No predictions in this view yet."));
+  list.forEach(p => {
+    const det = el("details", { class: "pred" }), sum = el("summary");
+    sum.appendChild(el("b", {}, "#" + p.id + " " + p.symbol + " " + p.direction));
+    sum.appendChild(el("span", { class: "tag" }, p.account));
+    sum.appendChild(el("span", { class: "tag" }, p.created_date + " · " + p.horizon_days + "d · " + Math.round(p.confidence * 100) + "% conf"));
+    if (p.status === "resolved") {
+      sum.appendChild(el("span", { class: "tag " + (p.hit ? "hit" : "miss") }, (p.hit ? "correct " : "wrong ") + pct(p.ret, 1)));
+      const ex = el("span", { class: cls(p.excess) }, "vs SPY " + pct(p.excess, 1)); sum.appendChild(ex);
+    } else sum.appendChild(el("span", { class: "tag" }, p.status));
+    det.appendChild(sum);
+    const b = el("div", { class: "body" });
+    const add = (label, text) => { const q = el("p"); q.appendChild(el("b", {}, label + " ")); q.appendChild(document.createTextNode(text)); b.appendChild(q); };
+    add("Why:", p.thesis);
+    add("Model:", p.model_version);
+    if (p.status === "resolved") {
+      add("Result:", "entry " + p.entry_date + " @ " + p.entry_price.toFixed(2) + " → exit " + p.exit_date + " @ " + p.exit_price.toFixed(2) + " · Brier " + p.brier.toFixed(3));
+      add("Takeaway:", p.takeaway || "(pending)");
+    }
+    b.appendChild(el("p", {}, "Inputs the model saw (frozen at prediction time):"));
+    b.appendChild(el("pre", {}, p.inputs_snapshot));
+    det.appendChild(b); box.appendChild(det);
+  });
+
+  const rej = document.getElementById("rejected"); rej.replaceChildren();
+  if (!d.rejected_orders.length) rej.appendChild(el("div", { class: "empty" }, "No rejected orders."));
+  d.rejected_orders.forEach(o => rej.appendChild(el("div", { class: "sub" },
+    o.created_date + " · " + o.account + " · " + o.side + " " + o.qty + " " + o.symbol + " — " + o.reason)));
+}
+let DATA = null;
+document.getElementById("filter").addEventListener("change", () => DATA && render(DATA));
+fetch("data.json", { cache: "no-store" }).then(r => r.json()).then(d => { DATA = d; render(d); })
+  .catch(() => { document.getElementById("updated").textContent = "No data.json yet. Run the daily job first."; });
+</script>
+</body>
+</html>

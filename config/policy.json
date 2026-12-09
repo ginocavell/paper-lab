@@ -1,0 +1,17 @@
+{
+  "start_cash": 100000,
+  "benchmark": "SPY",
+  "universe": ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "UNH", "COST", "HD", "PG", "LLY"],
+  "max_position_pct": 0.10,
+  "cash_floor_pct": 0.10,
+  "max_trades_per_day": 3,
+  "daily_loss_limit_pct": 0.02,
+  "max_drawdown_pct": 0.15,
+  "slippage_bps": { "default": 5, "per_symbol": {} },
+  "fee_per_trade": 0.0,
+  "accounts": {
+    "spy_hold": { "max_position_pct": 1.0, "cash_floor_pct": 0.02, "max_trades_per_day": 5 },
+    "random_control": {}
+  },
+  "random_control": { "picks_per_week": 2, "position_pct": 0.05, "horizon_days": 5, "seed": 42 }
+}
