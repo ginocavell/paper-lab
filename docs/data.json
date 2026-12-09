@@ -1,0 +1,105 @@
+{
+ "generated_at": "2026-12-09T23:50:41+00:00",
+ "benchmark": "SPY",
+ "benchmark_series": [
+  [
+   "2026-12-09",
+   100000.0
+  ]
+ ],
+ "accounts": {
+  "random_control": {
+   "start_cash": 100000.0,
+   "series": [
+    [
+     "2026-12-09",
+     100000.0
+    ]
+   ],
+   "total_return": 0.0,
+   "max_drawdown": 0.0,
+   "predictions": 2,
+   "resolved": 0,
+   "hit_rate": null,
+   "avg_excess_vs_spy": null,
+   "avg_brier": null,
+   "positions": []
+  },
+  "spy_hold": {
+   "start_cash": 100000.0,
+   "series": [
+    [
+     "2026-12-09",
+     100000.0
+    ]
+   ],
+   "total_return": 0.0,
+   "max_drawdown": 0.0,
+   "predictions": 0,
+   "resolved": 0,
+   "hit_rate": null,
+   "avg_excess_vs_spy": null,
+   "avg_brier": null,
+   "positions": []
+  }
+ },
+ "predictions": [
+  {
+   "id": 2,
+   "account": "random_control",
+   "created_date": "2026-12-09",
+   "symbol": "NVDA",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Random control pick. No view; exists as the benchmark the AI must beat.",
+   "inputs_snapshot": "{\"last_close\": 132.89, \"method\": \"seeded random sample of universe\"}",
+   "model_version": "random-control-v1",
+   "plan_json": "{\"size_pct\": 0.05, \"trade\": true}",
+   "hash": "73e36556ab6709968dc5b8f133ded11c96630c1b11821e7993099461994ffe28",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null
+  },
+  {
+   "id": 1,
+   "account": "random_control",
+   "created_date": "2026-12-09",
+   "symbol": "HD",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Random control pick. No view; exists as the benchmark the AI must beat.",
+   "inputs_snapshot": "{\"last_close\": 350.655, \"method\": \"seeded random sample of universe\"}",
+   "model_version": "random-control-v1",
+   "plan_json": "{\"size_pct\": 0.05, \"trade\": true}",
+   "hash": "e7380e8c16013e50da64a6976df979335a69f89db0d18fc0a7edf6940b7f9cb9",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null
+  }
+ ],
+ "rejected_orders": [],
+ "notes": [
+  "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
+  "Small samples are mostly luck. Do not draw conclusions from weeks of data."
+ ]
+}
