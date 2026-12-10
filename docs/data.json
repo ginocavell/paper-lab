@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T23:50:41+00:00",
+ "generated_at": "2026-12-10T07:58:03+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -23,6 +23,30 @@
    "hit_rate": null,
    "avg_excess_vs_spy": null,
    "avg_brier": null,
+   "stats": {
+    "predictions": 2,
+    "resolved": 0,
+    "traded_resolved": 0,
+    "hit_rate": null,
+    "beat_spy_rate": null,
+    "avg_excess_vs_spy": null,
+    "median_excess_vs_spy": null,
+    "avg_excess_vs_sector": null,
+    "excess_stdev": null,
+    "top5_share_of_excess": null,
+    "avg_excess_traded": null,
+    "avg_excess_not_traded": null,
+    "avg_brier": null,
+    "distinct_days": 0,
+    "distinct_stock_weeks": 0,
+    "ic": {
+     "days": 0,
+     "mean": null,
+     "t": null,
+     "t_conservative": null
+    },
+    "calibration": []
+   },
    "positions": []
   },
   "spy_hold": {
@@ -40,6 +64,30 @@
    "hit_rate": null,
    "avg_excess_vs_spy": null,
    "avg_brier": null,
+   "stats": {
+    "predictions": 0,
+    "resolved": 0,
+    "traded_resolved": 0,
+    "hit_rate": null,
+    "beat_spy_rate": null,
+    "avg_excess_vs_spy": null,
+    "median_excess_vs_spy": null,
+    "avg_excess_vs_sector": null,
+    "excess_stdev": null,
+    "top5_share_of_excess": null,
+    "avg_excess_traded": null,
+    "avg_excess_not_traded": null,
+    "avg_brier": null,
+    "distinct_days": 0,
+    "distinct_stock_weeks": 0,
+    "ic": {
+     "days": 0,
+     "mean": null,
+     "t": null,
+     "t_conservative": null
+    },
+    "calibration": []
+   },
    "positions": []
   }
  },
@@ -55,7 +103,6 @@
    "thesis": "Random control pick. No view; exists as the benchmark the AI must beat.",
    "inputs_snapshot": "{\"last_close\": 132.89, \"method\": \"seeded random sample of universe\"}",
    "model_version": "random-control-v1",
-   "plan_json": "{\"size_pct\": 0.05, \"trade\": true}",
    "hash": "73e36556ab6709968dc5b8f133ded11c96630c1b11821e7993099461994ffe28",
    "status": "open",
    "entry_date": null,
@@ -68,7 +115,12 @@
    "hit": null,
    "brier": null,
    "takeaway": null,
-   "takeaway_date": null
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "absolute"
   },
   {
    "id": 1,
@@ -81,7 +133,6 @@
    "thesis": "Random control pick. No view; exists as the benchmark the AI must beat.",
    "inputs_snapshot": "{\"last_close\": 350.655, \"method\": \"seeded random sample of universe\"}",
    "model_version": "random-control-v1",
-   "plan_json": "{\"size_pct\": 0.05, \"trade\": true}",
    "hash": "e7380e8c16013e50da64a6976df979335a69f89db0d18fc0a7edf6940b7f9cb9",
    "status": "open",
    "entry_date": null,
@@ -94,12 +145,26 @@
    "hit": null,
    "brier": null,
    "takeaway": null,
-   "takeaway_date": null
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "absolute"
   }
  ],
  "rejected_orders": [],
+ "ingest_log": [],
+ "latest_packet": null,
+ "criteria": {
+  "locked": "2026-12-10",
+  "status": "AI not started",
+  "items": []
+ },
  "notes": [
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
-  "Small samples are mostly luck. Do not draw conclusions from weeks of data."
+  "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
+  "The AI is switched off. Only the control accounts are running.",
+  "125 stocks passed the liquidity filter on 2026-12-09."
  ]
 }
