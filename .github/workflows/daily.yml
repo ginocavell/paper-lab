@@ -2,8 +2,12 @@ name: Daily paper-lab run
 
 on:
   schedule:
+    # 22:30 UTC on weekdays = after the US market close in both standard and daylight time
     - cron: "30 22 * * 1-5"
-  workflow_dispatch: {}
+  workflow_dispatch: {}   # lets you press "Run workflow" manually
+  push:
+    paths:
+      - "data/ai_inbox/**"   # saving a rating file runs the lab right away so it can be checked and recorded
 
 permissions:
   contents: write
@@ -17,21 +21,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}   # always start from the latest saved database
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Run tests
         run: python -m unittest discover -s tests
-      - name: Fetch data, step the lab forward, export dashboard data
+      - name: Fetch data, step the lab forward, take in rating files, export dashboard data
         env:
           ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          COMMIT_TIME: ${{ github.event.head_commit.timestamp }}
           PYTHONPATH: src
         run: python -m paperlab.run_daily
       - name: Save results
         run: |
           git config user.name "paper-lab bot"
           git config user.email "paper-lab@users.noreply.github.com"
-          git add data/paperlab.db docs/data.json
+          git add data/paperlab.db docs
           git diff --staged --quiet || git commit -m "Daily run $(date -u +%F)"
+          git pull --rebase
           git push
