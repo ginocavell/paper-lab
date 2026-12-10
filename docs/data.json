@@ -1,18 +1,63 @@
 {
- "generated_at": "2026-12-10T07:58:03+00:00",
+ "generated_at": "2026-12-10T23:34:55+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
    "2026-12-09",
    100000.0
+  ],
+  [
+   "2026-12-10",
+   97082.57
   ]
  ],
  "accounts": {
-  "random_control": {
+  "gap_rule": {
    "start_cash": 100000.0,
    "series": [
     [
-     "2026-12-09",
+     "2026-12-10",
+     100000.0
+    ]
+   ],
+   "total_return": 0.0,
+   "max_drawdown": 0.0,
+   "predictions": 0,
+   "resolved": 0,
+   "hit_rate": null,
+   "avg_excess_vs_spy": null,
+   "avg_brier": null,
+   "stats": {
+    "predictions": 0,
+    "resolved": 0,
+    "traded_resolved": 0,
+    "hit_rate": null,
+    "beat_spy_rate": null,
+    "avg_excess_vs_spy": null,
+    "median_excess_vs_spy": null,
+    "avg_excess_vs_sector": null,
+    "excess_stdev": null,
+    "top5_share_of_excess": null,
+    "avg_excess_traded": null,
+    "avg_excess_not_traded": null,
+    "avg_brier": null,
+    "distinct_days": 0,
+    "distinct_stock_weeks": 0,
+    "ic": {
+     "days": 0,
+     "mean": null,
+     "t": null,
+     "t_conservative": null
+    },
+    "calibration": []
+   },
+   "positions": []
+  },
+  "momentum_rule": {
+   "start_cash": 100000.0,
+   "series": [
+    [
+     "2026-12-10",
      100000.0
     ]
    ],
@@ -49,16 +94,76 @@
    },
    "positions": []
   },
+  "random_control": {
+   "start_cash": 100000.0,
+   "series": [
+    [
+     "2026-12-09",
+     100000.0
+    ],
+    [
+     "2026-12-10",
+     99747.38
+    ]
+   ],
+   "total_return": -0.002526199999999923,
+   "max_drawdown": -0.002526199999999923,
+   "predictions": 2,
+   "resolved": 0,
+   "hit_rate": null,
+   "avg_excess_vs_spy": null,
+   "avg_brier": null,
+   "stats": {
+    "predictions": 2,
+    "resolved": 0,
+    "traded_resolved": 0,
+    "hit_rate": null,
+    "beat_spy_rate": null,
+    "avg_excess_vs_spy": null,
+    "median_excess_vs_spy": null,
+    "avg_excess_vs_sector": null,
+    "excess_stdev": null,
+    "top5_share_of_excess": null,
+    "avg_excess_traded": null,
+    "avg_excess_not_traded": null,
+    "avg_brier": null,
+    "distinct_days": 0,
+    "distinct_stock_weeks": 0,
+    "ic": {
+     "days": 0,
+     "mean": null,
+     "t": null,
+     "t_conservative": null
+    },
+    "calibration": []
+   },
+   "positions": [
+    {
+     "symbol": "HD",
+     "qty": 14.0,
+     "avg_cost": 349.3
+    },
+    {
+     "symbol": "NVDA",
+     "qty": 37.0,
+     "avg_cost": 130.74
+    }
+   ]
+  },
   "spy_hold": {
    "start_cash": 100000.0,
    "series": [
     [
      "2026-12-09",
      100000.0
+    ],
+    [
+     "2026-12-10",
+     98011.78
     ]
    ],
-   "total_return": 0.0,
-   "max_drawdown": 0.0,
+   "total_return": -0.01988219999999996,
+   "max_drawdown": -0.01988219999999996,
    "predictions": 0,
    "resolved": 0,
    "hit_rate": null,
@@ -88,10 +193,76 @@
     },
     "calibration": []
    },
-   "positions": []
+   "positions": [
+    {
+     "symbol": "SPY",
+     "qty": 133.0,
+     "avg_cost": 718.42
+    }
+   ]
   }
  },
  "predictions": [
+  {
+   "id": 4,
+   "account": "momentum_rule",
+   "created_date": "2026-12-10",
+   "symbol": "PANW",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Rule: top 2 by 60-day momentum (skipping last 5 days). Momentum was +37.9%. No discretion.",
+   "inputs_snapshot": "{\"features\": {\"adv_dollar\": 159550971.90375, \"date\": \"2026-12-10\", \"day_ret\": -0.02073, \"dist_high_20\": -0.08721, \"gap\": -0.016, \"mom\": 0.37863, \"n_bars\": 67, \"price\": 439.175, \"ret_1d\": -0.03639, \"ret_20d\": 0.31336, \"ret_5d\": -0.0493, \"symbol\": \"PANW\", \"vol_20\": 0.05184, \"vol_ratio\": 1.06724}, \"rule\": \"momentum\"}",
+   "model_version": "momentum-rule-v1",
+   "hash": "bca498bcc81a4803ead9e6cccd60eee2c5e3efe802aff353fc64f3cfe2a8318e",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
+  {
+   "id": 3,
+   "account": "momentum_rule",
+   "created_date": "2026-12-10",
+   "symbol": "MRNA",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Rule: top 2 by 60-day momentum (skipping last 5 days). Momentum was +81.5%. No discretion.",
+   "inputs_snapshot": "{\"features\": {\"adv_dollar\": 67465139.6845, \"date\": \"2026-12-10\", \"day_ret\": -0.03475, \"dist_high_20\": -0.12039, \"gap\": -0.01282, \"mom\": 0.8148, \"n_bars\": 67, \"price\": 238.63, \"ret_1d\": -0.04712, \"ret_20d\": -0.04043, \"ret_5d\": -0.0302, \"symbol\": \"MRNA\", \"vol_20\": 0.04577, \"vol_ratio\": 0.42689}, \"rule\": \"momentum\"}",
+   "model_version": "momentum-rule-v1",
+   "hash": "463554e3b409f79adc4b32fa7ad493b501d4e2316aee2ad8b126bb3fa387fef3",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
   {
    "id": 2,
    "account": "random_control",
@@ -165,6 +336,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-09."
+  "125 stocks passed the liquidity filter on 2026-12-10."
  ]
 }
