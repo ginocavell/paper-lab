@@ -7,6 +7,8 @@ Rules (documented in README):
   * Every order is checked against the risk policy first. Rejections are logged, not hidden.
   * max_trades_per_day limits NEW ENTRIES (buys). Exits are never blocked by it.
   * All orders are day orders: unfilled orders expire at the end of the fill day.
+  * Optional per-account rules (config/policy.json): sector cap, volatility-based sizing, stop-out exits.
+    Sizing and stops live here, in code, so the AI can request a view but cannot choose its own bet size.
 """
 import math
 
@@ -90,20 +92,33 @@ class Engine:
         self.conn.commit()
         return cur.lastrowid
 
-    def submit_order(self, account, symbol, side, qty, date, order_type="market",
-                     limit_price=None, prediction_id=None, reason=""):
-        """Validate against the policy and queue the order. Returns (order_id, status)."""
+    def sector_of(self, symbol):
+        return (self.policy.get("sectors") or {}).get(symbol)
+
+    def _sector_value(self, account, sector, date):
+        total = 0.0
+        for p in self.positions(account):
+            if self.sector_of(p["symbol"]) == sector:
+                total += p["qty"] * (self.last_close(p["symbol"], date) or p["avg_cost"])
+        for o in self.conn.execute(
+            "SELECT symbol, qty FROM orders WHERE account=? AND side='buy' AND status='pending'", (account,)
+        ):
+            if self.sector_of(o["symbol"]) == sector:
+                total += o["qty"] * (self.last_close(o["symbol"], date) or 0)
+        return total
+
+    def _check(self, account, symbol, side, qty, date, order_type="market", limit_price=None):
+        """Return None if the order passes every risk rule, otherwise the rejection reason."""
         pol = self.pol(account)
-        args = (account, symbol, side, qty, order_type, limit_price, date, prediction_id)
         if symbol not in pol["universe"]:
-            return self._reject(*args, "symbol not in universe"), "rejected"
+            return "symbol not in universe"
         if side not in ("buy", "sell") or qty is None or qty <= 0 or qty != int(qty):
-            return self._reject(*args, "invalid side or quantity (whole shares only)"), "rejected"
+            return "invalid side or quantity (whole shares only)"
         if order_type not in ("market", "limit") or (order_type == "limit" and not limit_price):
-            return self._reject(*args, "invalid order type"), "rejected"
+            return "invalid order type"
         ref = self.last_close(symbol, date)
         if ref is None:
-            return self._reject(*args, "no price data"), "rejected"
+            return "no price data"
 
         if side == "sell":
             pending_sells = self.conn.execute(
@@ -111,31 +126,51 @@ class Engine:
                 (account, symbol),
             ).fetchone()["s"]
             if qty > self.position_qty(account, symbol) - pending_sells:
-                return self._reject(*args, "cannot sell more than held (no shorting)"), "rejected"
-        else:
-            halt = self._halt_reason(account, date, pol)
-            if halt:
-                return self._reject(*args, halt), "rejected"
-            n_today = self.conn.execute(
-                "SELECT COUNT(*) c FROM orders WHERE account=? AND created_date=? AND side='buy' AND status!='rejected'",
-                (account, date),
-            ).fetchone()["c"]
-            if n_today >= pol["max_trades_per_day"]:
-                return self._reject(*args, "max trades per day reached"), "rejected"
-            eq = self.equity_now(account, date)
-            pending_buy_val = sum(
-                o["qty"] * (self.last_close(o["symbol"], date) or 0)
-                for o in self.conn.execute(
-                    "SELECT symbol, qty FROM orders WHERE account=? AND side='buy' AND status='pending'", (account,)
-                )
+                return "cannot sell more than held (no shorting)"
+            return None
+        halt = self._halt_reason(account, date, pol)
+        if halt:
+            return halt
+        n_today = self.conn.execute(
+            "SELECT COUNT(*) c FROM orders WHERE account=? AND created_date=? AND side='buy' AND status!='rejected'",
+            (account, date),
+        ).fetchone()["c"]
+        if n_today >= pol["max_trades_per_day"]:
+            return "max trades per day reached"
+        eq = self.equity_now(account, date)
+        pending_buy_val = sum(
+            o["qty"] * (self.last_close(o["symbol"], date) or 0)
+            for o in self.conn.execute(
+                "SELECT symbol, qty FROM orders WHERE account=? AND side='buy' AND status='pending'", (account,)
             )
-            new_pos_val = (self.position_qty(account, symbol) + qty) * ref
-            if new_pos_val > pol["max_position_pct"] * eq:
-                return self._reject(*args, "exceeds max position size"), "rejected"
-            cash_after = self.cash(account) - pending_buy_val - qty * ref * (1 + self.slippage(symbol))
-            if cash_after < pol["cash_floor_pct"] * eq:
-                return self._reject(*args, "would breach cash floor"), "rejected"
+        )
+        new_pos_val = (self.position_qty(account, symbol) + qty) * ref
+        if new_pos_val > pol["max_position_pct"] * eq:
+            return "exceeds max position size"
+        sector = self.sector_of(symbol)
+        if sector and pol.get("max_sector_pct", 1.0) < 1.0:
+            if self._sector_value(account, sector, date) + qty * ref > pol["max_sector_pct"] * eq:
+                return "exceeds sector cap"
+        cash_after = self.cash(account) - pending_buy_val - qty * ref * (1 + self.slippage(symbol))
+        if cash_after < pol["cash_floor_pct"] * eq:
+            return "would breach cash floor"
+        return None
 
+    def precheck(self, account, symbol, side, qty, date, order_type="market", limit_price=None):
+        """Dry run of the risk checks. Lets a caller decide whether a call can be traded before it is recorded."""
+        return self._check(account, symbol, side, qty, date, order_type, limit_price)
+
+    def log_rejection(self, account, symbol, side, qty, date, prediction_id, reason):
+        """Record a trade that was blocked by a rule outside the engine (for example the earnings rule)."""
+        return self._reject(account, symbol, side, qty, "market", None, date, prediction_id, reason)
+
+    def submit_order(self, account, symbol, side, qty, date, order_type="market",
+                     limit_price=None, prediction_id=None, reason=""):
+        """Validate against the policy and queue the order. Returns (order_id, status)."""
+        why = self._check(account, symbol, side, qty, date, order_type, limit_price)
+        if why:
+            return self._reject(account, symbol, side, qty, order_type, limit_price, date,
+                                prediction_id, why), "rejected"
         cur = self.conn.execute(
             "INSERT INTO orders(account,symbol,side,qty,order_type,limit_price,created_date,status,prediction_id,reason)"
             " VALUES (?,?,?,?,?,?,?,'pending',?,?)",
@@ -143,6 +178,55 @@ class Engine:
         )
         self.conn.commit()
         return cur.lastrowid, "pending"
+
+    # ---------- sizing and stops (decided by code, never by the AI) ----------
+    def daily_vol(self, symbol, date, n=None):
+        n = n or self.policy["sizing"]["vol_lookback"]
+        rows = self.conn.execute(
+            "SELECT close FROM bars WHERE symbol=? AND date<=? ORDER BY date DESC LIMIT ?", (symbol, date, n + 1)
+        ).fetchall()
+        closes = [r["close"] for r in reversed(rows)]
+        rets = [closes[i] / closes[i - 1] - 1 for i in range(1, len(closes))]
+        if len(rets) < 10:
+            return None
+        m = sum(rets) / len(rets)
+        return math.sqrt(sum((r - m) ** 2 for r in rets) / (len(rets) - 1))
+
+    def suggest_qty(self, account, symbol, date):
+        """Shares to buy: a fixed share of equity, or less for volatile stocks when vol_sizing is on."""
+        pol = self.pol(account)
+        px = self.last_close(symbol, date)
+        if not px:
+            return 0
+        eq = self.equity_now(account, date)
+        dollars = pol["max_position_pct"] * eq
+        if pol.get("vol_sizing"):
+            sz = self.policy["sizing"]
+            vol = max(self.daily_vol(symbol, date) or sz["default_vol"], sz["min_vol"])
+            dollars = min(dollars, eq * sz["risk_per_position_pct"] / vol)
+        dollars -= self.position_qty(account, symbol) * px
+        return whole_shares(dollars, px)
+
+    def queue_stops(self, date):
+        """After the close, queue a sell for any position that closed at or below its stop. Fills next open."""
+        n = 0
+        for a in self.conn.execute("SELECT name FROM accounts").fetchall():
+            stop = self.pol(a["name"]).get("stop_loss_pct")
+            if not stop:
+                continue
+            for p in self.positions(a["name"]):
+                px = self.last_close(p["symbol"], date)
+                if px is None or px > p["avg_cost"] * (1 - stop):
+                    continue
+                pending = self.conn.execute(
+                    "SELECT COALESCE(SUM(qty),0) s FROM orders WHERE account=? AND symbol=? AND side='sell' AND status='pending'",
+                    (a["name"], p["symbol"])).fetchone()["s"]
+                qty = int(p["qty"] - pending)
+                if qty > 0:
+                    self.submit_order(a["name"], p["symbol"], "sell", qty, date,
+                                      reason=f"stop-out: closed {px / p['avg_cost'] - 1:+.1%} vs cost")
+                    n += 1
+        return n
 
     # ---------- the daily step ----------
     def process_day(self, date):

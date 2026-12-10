@@ -5,14 +5,14 @@ Note: the IEX feed is one venue, so prices can differ slightly from the consolid
 """
 import csv
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 
 ALPACA_BARS_URL = "https://data.alpaca.markets/v2/stocks/bars"
 
 
-def fetch_alpaca_bars(symbols, start, key, secret, end=None, feed="iex"):
-    """Return rows of (symbol, date, open, high, low, close, volume)."""
+def _fetch_chunk(symbols, start, key, secret, end, feed):
     params = {
         "symbols": ",".join(symbols),
         "timeframe": "1Day",
@@ -40,6 +40,35 @@ def fetch_alpaca_bars(symbols, start, key, secret, end=None, feed="iex"):
         token = data.get("next_page_token")
         if not token:
             break
+    return rows
+
+
+def fetch_alpaca_bars(symbols, start, key, secret, end=None, feed="iex", core=(), chunk=40, warnings=None):
+    """Return rows of (symbol, date, open, high, low, close, volume).
+
+    Symbols are fetched in chunks. If a chunk is rejected (for example one ticker no longer exists),
+    its symbols are retried one by one and the bad ones are skipped and noted in `warnings`.
+    A failure on any symbol in `core` (benchmark, sector funds, the original large caps) is still fatal,
+    because the controls depend on them.
+    """
+    warnings = warnings if warnings is not None else []
+    symbols = list(dict.fromkeys(symbols))
+    rows = []
+    for i in range(0, len(symbols), chunk):
+        part = symbols[i:i + chunk]
+        try:
+            rows += _fetch_chunk(part, start, key, secret, end, feed)
+            continue
+        except urllib.error.HTTPError as e:
+            if e.code not in (400, 404, 422):
+                raise
+        for sym in part:
+            try:
+                rows += _fetch_chunk([sym], start, key, secret, end, feed)
+            except urllib.error.HTTPError as e:
+                if sym in core or e.code not in (400, 404, 422):
+                    raise
+                warnings.append(f"skipped {sym}: HTTP {e.code}")
     return rows
 
 

@@ -24,7 +24,11 @@ CREATE TABLE IF NOT EXISTS predictions(
   status TEXT DEFAULT 'open',
   entry_date TEXT, entry_price REAL, exit_date TEXT, exit_price REAL,
   ret REAL, spy_ret REAL, excess REAL, hit INTEGER, brier REAL,
-  takeaway TEXT, takeaway_date TEXT);
+  takeaway TEXT, takeaway_date TEXT,
+  sector_ret REAL, excess_sector REAL);
+CREATE TABLE IF NOT EXISTS snapshots(date TEXT PRIMARY KEY, sha TEXT, packet_json TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS ingest_log(
+  file TEXT PRIMARY KEY, file_sha TEXT, status TEXT, message TEXT, processed_at TEXT);
 
 CREATE TRIGGER IF NOT EXISTS predictions_core_immutable
 BEFORE UPDATE OF account, created_date, symbol, direction, horizon_days, confidence,
@@ -46,10 +50,29 @@ BEGIN SELECT RAISE(ABORT, 'predictions cannot be deleted'); END;
 """
 
 
+# Added after the first release. Older databases get these columns/triggers on connect (safe to repeat).
+LATE_COLUMNS = [("predictions", "sector_ret", "REAL"), ("predictions", "excess_sector", "REAL")]
+LATE_TRIGGERS = """
+CREATE TRIGGER IF NOT EXISTS predictions_outcome_locked_sector
+BEFORE UPDATE OF sector_ret, excess_sector ON predictions WHEN OLD.status IN ('resolved', 'void')
+BEGIN SELECT RAISE(ABORT, 'resolved outcome is locked'); END;
+"""
+
+
+def migrate(conn):
+    for table, col, typ in LATE_COLUMNS:
+        have = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}
+        if col not in have:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+    conn.executescript(LATE_TRIGGERS)
+    conn.commit()
+
+
 def connect(path):
     if path != ":memory:":
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    migrate(conn)
     return conn

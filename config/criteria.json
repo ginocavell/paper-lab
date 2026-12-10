@@ -1,0 +1,11 @@
+{
+  "locked": "2026-12-10",
+  "note": "Written BEFORE the AI started and not to be edited afterwards. With about 60 trading days this can only confirm a LARGE edge. Missing it means 'no big edge found', not 'no edge'. If the result is inconclusive but the IC is positive, extend to 120+ trading days rather than moving the goalposts.",
+  "min_trading_days": 60,
+  "min_resolved_predictions": 500,
+  "ic_mean_min": 0.03,
+  "ic_t_conservative_min": 2.0,
+  "max_drawdown_pct": 0.15,
+  "avg_brier_max": 0.25,
+  "stop": {"after_trading_days": 40, "if_mean_ic_at_or_below": 0.0}
+}

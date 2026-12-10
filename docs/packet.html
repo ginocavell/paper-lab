@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Lab: today's packet</title>
+<style>
+  body { margin:0; background:#0f1115; color:#e8eaf0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:22px; margin:0 0 6px; } h2 { font-size:16px; margin:24px 0 8px; }
+  .card { background:#181b22; border:1px solid #2a2f3a; border-radius:10px; padding:14px; margin:12px 0; }
+  button, a.btn { background:#3b6fd6; color:#fff; border:0; border-radius:8px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; display:inline-block; margin:4px 8px 4px 0; }
+  a.btn.alt { background:#2a2f3a; }
+  pre { white-space:pre-wrap; background:#12151b; border:1px solid #2a2f3a; padding:10px; border-radius:6px; font-size:12px; max-height:420px; overflow:auto; }
+  ol li { margin:6px 0; } .sub { color:#9aa3b2; font-size:13px; } .warn { color:#f5b94a; }
+  a { color:#6ea8fe; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Today's packet</h1>
+  <div class="sub" id="meta">Loading…</div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Do this</h2>
+    <ol>
+      <li><button id="copy">Copy the packet</button> then paste it into a <b>new</b> Claude chat. Claude will reply with a JSON block (the blind ratings).</li>
+      <li>Copy that reply, then press <a class="btn alt" id="blindlink" target="_blank" rel="noopener">Create the blind file on GitHub</a>, paste, and click <b>Commit changes</b>.</li>
+      <li>Optional, uses web search: type <b>go</b> in the same chat. Copy the JSON it returns and do the same with <a class="btn alt" id="newslink" target="_blank" rel="noopener">Create the news file on GitHub</a>.</li>
+    </ol>
+    <div class="warn" id="deadline"></div>
+    <div class="sub">Each file is checked automatically within a minute of saving. See the dashboard's "Rating files received" list to confirm it was accepted or why it was not.</div>
+  </div>
+
+  <h2>Packet text</h2>
+  <pre id="text"></pre>
+</main>
+<script>
+const host = location.hostname.endsWith("github.io") ? location.hostname.split(".")[0] : "ginocavell";
+const repo = location.hostname.endsWith("github.io") ? (location.pathname.split("/")[1] || "paper-lab") : "paper-lab";
+function nextWeekday(iso) {
+  const d = new Date(iso + "T12:00:00Z");
+  do { d.setUTCDate(d.getUTCDate() + 1); } while ([0, 6].includes(d.getUTCDay()));
+  return d.toISOString().slice(0, 10);
+}
+fetch("packet.txt", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+  document.getElementById("text").textContent = t;
+  const m = t.match(/DAILY PACKET: (\d{4}-\d{2}-\d{2}) close \(packet ([0-9a-f]+)\)/);
+  const date = m ? m[1] : "unknown";
+  document.getElementById("meta").textContent = m ? "Packet for the " + date + " close · id " + m[2] : "";
+  document.getElementById("deadline").textContent = m ? "Deadline: save the file before 9:30 AM ET on " + nextWeekday(date) + ". Late files are rejected, because the model could then know things the entry price did not." : "";
+  const link = arm => "https://github.com/" + host + "/" + repo + "/new/main?filename=data/ai_inbox/" + date + "-" + arm + ".json";
+  document.getElementById("blindlink").href = link("blind");
+  document.getElementById("newslink").href = link("news");
+  document.getElementById("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(t); document.getElementById("copy").textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("text")); getSelection().removeAllRanges(); getSelection().addRange(r); document.getElementById("copy").textContent = "Select-all done: press Cmd+C"; }
+  };
+}).catch(() => { document.getElementById("meta").textContent = "No packet yet. The AI switch in config/policy.json is off, or the daily run has not published one."; });
+</script>
+</body>
+</html>

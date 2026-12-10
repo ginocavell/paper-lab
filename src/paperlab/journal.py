@@ -59,8 +59,21 @@ def _void(conn, pid):
     conn.execute("UPDATE predictions SET status='void' WHERE id=?", (pid,))
 
 
-def resolve_due(conn, date, benchmark="SPY"):
-    """Score every open prediction whose horizon has completed by `date`. Returns resolved prediction ids."""
+def _target(p):
+    """'absolute' (did the stock rise?) for older predictions, 'relative' (did it beat the benchmark?) if the plan says so."""
+    try:
+        return json.loads(p["plan_json"]).get("target", "absolute")
+    except (TypeError, ValueError):
+        return "absolute"
+
+
+def resolve_due(conn, date, benchmark="SPY", sectors=None):
+    """Score every open prediction whose horizon has completed by `date`. Returns resolved prediction ids.
+
+    Hit rule: 'absolute' calls are right if the stock moved the called way; 'relative' calls are right if the stock
+    beat (up) or trailed (down) the benchmark over the same window. Sector-relative excess is stored as well.
+    """
+    sectors = sectors or {}
     resolved = []
     for p in conn.execute("SELECT * FROM predictions WHERE status='open' ORDER BY id").fetchall():
         plan = json.loads(p["plan_json"])
@@ -99,13 +112,22 @@ def resolve_due(conn, date, benchmark="SPY"):
         ret = xb["close"] / entry_price - 1
         spy_ret = sb1["close"] / sb0["open"] - 1
         sign = 1 if p["direction"] == "up" else -1
-        hit = 1 if sign * ret > 0 else 0
         excess = sign * (ret - spy_ret)
+        hit = 1 if (excess if _target(p) == "relative" else sign * ret) > 0 else 0
         brier = (p["confidence"] - hit) ** 2
+        sector_ret = excess_sector = None
+        etf = sectors.get(p["symbol"])
+        if etf:
+            e0 = conn.execute("SELECT open FROM bars WHERE symbol=? AND date=?", (etf, entry_date)).fetchone()
+            e1 = conn.execute("SELECT close FROM bars WHERE symbol=? AND date=?", (etf, exit_date)).fetchone()
+            if e0 and e1:
+                sector_ret = e1["close"] / e0["open"] - 1
+                excess_sector = sign * (ret - sector_ret)
         conn.execute(
             "UPDATE predictions SET status='resolved', entry_date=?, entry_price=?, exit_date=?, exit_price=?,"
-            " ret=?, spy_ret=?, excess=?, hit=?, brier=? WHERE id=?",
-            (entry_date, entry_price, exit_date, xb["close"], ret, spy_ret, excess, hit, brier, p["id"]),
+            " ret=?, spy_ret=?, excess=?, hit=?, brier=?, sector_ret=?, excess_sector=? WHERE id=?",
+            (entry_date, entry_price, exit_date, xb["close"], ret, spy_ret, excess, hit, brier,
+             sector_ret, excess_sector, p["id"]),
         )
         resolved.append(p["id"])
     conn.commit()
@@ -114,9 +136,20 @@ def resolve_due(conn, date, benchmark="SPY"):
 
 def auto_takeaway(p):
     """Rules-based takeaway used until the AI post-mortem is plugged in. Separates outcome from process."""
+    try:
+        traded = json.loads(p["plan_json"]).get("trade")
+    except (TypeError, ValueError):
+        traded = True
+    if not traded and "control" not in (p["model_version"] or ""):  # scored-only rating: keep it to one line
+        return (f"{p['symbol']} {p['ret'] * 100:+.1f}% vs SPY {p['spy_ret'] * 100:+.1f}% ({p['excess'] * 100:+.1f}% for the call). "
+                f"{'Right' if p['hit'] else 'Wrong'} at {p['confidence'] * 100:.0f}% confidence, Brier {p['brier']:.2f}. "
+                "Scored-only rating: judge the model by its daily ranking skill (IC), not one name.")
     move = "rose" if p["ret"] > 0 else "fell"
+    what = "beat/lagged the market as called" if _target(p) == "relative" else "moved the called way"
     out = (f"Outcome: {p['symbol']} {move} {abs(p['ret']) * 100:.1f}% over {p['horizon_days']} trading days "
-           f"vs SPY {p['spy_ret'] * 100:+.1f}%. Call was {'correct' if p['hit'] else 'wrong'}.")
+           f"vs SPY {p['spy_ret'] * 100:+.1f}%. Call was {'correct' if p['hit'] else 'wrong'} ({what}).")
+    if p["sector_ret"] is not None:
+        out += f" Sector fund returned {p['sector_ret'] * 100:+.1f}% over the same window."
     cal = f" Stated confidence {p['confidence'] * 100:.0f}% scored Brier {p['brier']:.3f} (0.250 = coin flip)."
     if "control" in (p["model_version"] or ""):
         lesson = " Process: control pick with no real thesis, so this result is noise by construction."

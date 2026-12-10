@@ -31,6 +31,13 @@
   pre { white-space:pre-wrap; background:#12151b; border:1px solid var(--line); padding:8px; border-radius:6px; font-size:12px; overflow:auto; }
   .empty { color:var(--muted); font-size:14px; padding:24px; text-align:center; border:1px dashed var(--line); border-radius:10px; }
   select { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th, td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:12px; } th:first-child, td:first-child { text-align:left; }
+  .scroll { overflow-x:auto; } a { color:var(--c1); }
+  .crit { display:flex; gap:10px; font-size:13px; padding:5px 0; border-bottom:1px solid var(--line); } .crit .st { width:62px; flex:none; font-weight:700; }
+  .pass { color:var(--good); } .fail { color:var(--bad); } .pending { color:var(--muted); }
+  .alert { background:#2a1717; border:1px solid #6b2b2b; color:#ffb4b4; padding:10px 14px; border-radius:8px; margin:12px 0; font-size:13px; }
+  .tag.warn { color:#f5b94a; border-color:#f5b94a; }
 </style>
 </head>
 <body>
@@ -43,17 +50,36 @@
   <div class="card"><div id="chart"></div><div class="legend" id="legend"></div></div>
   <div class="grid" id="cards" style="margin-top:12px"></div>
 
+  <h2>Evidence so far</h2>
+  <div class="sub" style="margin-bottom:8px">Counts of predictions overstate what we know: same-day predictions move together and 5-day windows overlap. Days is the honest sample size. IC is the average daily rank correlation between the model's probabilities and what stocks actually did vs the market (0 = no skill). t is shrunk to be conservative.</div>
+  <div class="card scroll"><table id="stats"></table></div>
+  <div id="calib" class="sub" style="margin-top:8px"></div>
+
+  <h2>Pre-set success criteria</h2>
+  <div class="card" id="criteria"></div>
+
+  <h2>AI daily packet</h2>
+  <div class="card" id="packetbox"></div>
+
   <h2>Prediction journal</h2>
-  <div style="margin-bottom:10px"><label class="sub">Filter: <select id="filter">
+  <div style="margin-bottom:10px; display:flex; gap:12px; flex-wrap:wrap">
+    <label class="sub">Status: <select id="filter">
     <option value="all">All</option><option value="open">Open</option><option value="resolved">Resolved</option>
-    <option value="void">Void</option></select></label></div>
+    <option value="void">Void</option></select></label>
+    <label class="sub">Account: <select id="acctfilter"><option value="all">All</option></select></label>
+    <label class="sub">Show: <select id="tradedfilter"><option value="all">Everything recorded</option>
+    <option value="traded">Traded calls and controls only</option><option value="scored">Scored-only ratings</option></select></label>
+  </div>
   <div id="preds"></div>
 
   <h2>Rejected orders (risk layer)</h2>
   <div id="rejected"></div>
+
+  <h2>Rating files received</h2>
+  <div id="ingest"></div>
 </main>
 <script>
-const COLORS = ["#6ea8fe", "#f5b94a", "#c18bff", "#3ecf8e", "#ff9f7f"];
+const COLORS = ["#6ea8fe", "#f5b94a", "#c18bff", "#3ecf8e", "#ff9f7f", "#5fd3d3", "#ff7fbf", "#b8c25a"];
 const pct = (x, d=2) => x == null ? "—" : (x * 100).toFixed(d) + "%";
 const cls = x => x == null ? "" : (x >= 0 ? "pos" : "neg");
 function el(tag, attrs = {}, text) {
@@ -116,7 +142,7 @@ function render(d) {
     c.appendChild(el("h3", {}, n));
     c.appendChild(el("div", { class: "big " + cls(a.total_return) }, pct(a.total_return)));
     [["Max drawdown", pct(a.max_drawdown)], ["Predictions (resolved)", a.predictions + " (" + a.resolved + ")"],
-     ["Hit rate", pct(a.hit_rate, 0)], ["Avg excess vs " + d.benchmark, pct(a.avg_excess_vs_spy)],
+     ["Beat " + d.benchmark + " rate", pct(a.stats.beat_spy_rate, 0)], ["Avg excess vs " + d.benchmark, pct(a.avg_excess_vs_spy)],
      ["Avg Brier (0.25 = coin flip)", a.avg_brier == null ? "—" : a.avg_brier.toFixed(3)]].forEach(([k, v]) => {
       const r = el("div", { class: "row" }); r.appendChild(el("span", {}, k)); r.appendChild(el("b", {}, v)); c.appendChild(r);
     });
@@ -126,16 +152,19 @@ function render(d) {
   const box = document.getElementById("preds");
   const f = document.getElementById("filter").value;
   box.replaceChildren();
-  const list = d.predictions.filter(p => f === "all" || p.status === f);
+  const af = document.getElementById("acctfilter").value, tf = document.getElementById("tradedfilter").value;
+  const list = d.predictions.filter(p => (f === "all" || p.status === f) && (af === "all" || p.account === af) &&
+    (tf === "all" || (tf === "traded") === !!p.traded));
   if (!list.length) box.appendChild(el("div", { class: "empty" }, "No predictions in this view yet."));
   list.forEach(p => {
     const det = el("details", { class: "pred" }), sum = el("summary");
-    sum.appendChild(el("b", {}, "#" + p.id + " " + p.symbol + " " + p.direction));
+    sum.appendChild(el("b", {}, "#" + p.id + " " + p.symbol + " " + (p.target === "relative" ? (p.direction === "up" ? "beats SPY" : "trails SPY") : p.direction)));
+    if (!p.traded) sum.appendChild(el("span", { class: "tag" + (p.blocked ? " warn" : "") }, p.blocked ? "blocked: " + p.blocked : "scored only"));
     sum.appendChild(el("span", { class: "tag" }, p.account));
     sum.appendChild(el("span", { class: "tag" }, p.created_date + " · " + p.horizon_days + "d · " + Math.round(p.confidence * 100) + "% conf"));
     if (p.status === "resolved") {
       sum.appendChild(el("span", { class: "tag " + (p.hit ? "hit" : "miss") }, (p.hit ? "correct " : "wrong ") + pct(p.ret, 1)));
-      const ex = el("span", { class: cls(p.excess) }, "vs SPY " + pct(p.excess, 1)); sum.appendChild(ex);
+      const ex = el("span", { class: cls(p.excess) }, "vs SPY " + pct(p.excess, 1) + (p.excess_sector != null ? " · vs sector " + pct(p.excess_sector, 1) : "")); sum.appendChild(ex);
     } else sum.appendChild(el("span", { class: "tag" }, p.status));
     det.appendChild(sum);
     const b = el("div", { class: "body" });
@@ -151,13 +180,52 @@ function render(d) {
     det.appendChild(b); box.appendChild(det);
   });
 
+  renderStats(d);
+  const ing = document.getElementById("ingest"); ing.replaceChildren();
+  if (!(d.ingest_log || []).length) ing.appendChild(el("div", { class: "empty" }, "No rating files yet."));
+  (d.ingest_log || []).forEach(l => ing.appendChild(el("div", { class: "sub" }, l.file + " · " + l.status + " · " + l.message)));
+
   const rej = document.getElementById("rejected"); rej.replaceChildren();
   if (!d.rejected_orders.length) rej.appendChild(el("div", { class: "empty" }, "No rejected orders."));
   d.rejected_orders.forEach(o => rej.appendChild(el("div", { class: "sub" },
     o.created_date + " · " + o.account + " · " + o.side + " " + o.qty + " " + o.symbol + " — " + o.reason)));
 }
+function renderStats(d) {
+  const names = Object.keys(d.accounts);
+  const af = document.getElementById("acctfilter");
+  if (af.options.length === 1) names.forEach(n => af.appendChild(el("option", { value: n }, n)));
+  const t = document.getElementById("stats"); t.replaceChildren();
+  const heads = ["Account", "Resolved", "Days", "Beat SPY", "Avg vs SPY", "Median vs SPY", "Avg vs sector", "IC", "IC t (cons.)", "Brier", "Top-5 share"];
+  const hr = el("tr"); heads.forEach(h => hr.appendChild(el("th", {}, h))); t.appendChild(hr);
+  const f2 = x => x == null ? "—" : x.toFixed(2), f3 = x => x == null ? "—" : x.toFixed(3);
+  names.forEach(n => {
+    const s = d.accounts[n].stats, tr = el("tr");
+    [n, s.resolved, s.distinct_days, pct(s.beat_spy_rate, 0), pct(s.avg_excess_vs_spy), pct(s.median_excess_vs_spy),
+     pct(s.avg_excess_vs_sector), f3(s.ic.mean), f2(s.ic.t_conservative), f3(s.avg_brier), pct(s.top5_share_of_excess, 0)]
+      .forEach(v => tr.appendChild(el("td", {}, String(v)))); t.appendChild(tr);
+  });
+  const cb = document.getElementById("calib"); cb.replaceChildren();
+  names.filter(n => d.accounts[n].stats.calibration.length && n.startsWith("ai_")).forEach(n => {
+    cb.appendChild(el("div", {}, n + " calibration (stated confidence → how often right): " +
+      d.accounts[n].stats.calibration.map(c => c.range + ": " + pct(c.avg_confidence, 0) + " → " + pct(c.hit_rate, 0) + " (n=" + c.n + ")").join(" · ")));
+  });
+  const cr = document.getElementById("criteria"); cr.replaceChildren();
+  const c = d.criteria;
+  if (!c || !c.items.length) {
+    cr.appendChild(el("div", { class: "sub" }, "The AI has not started, so nothing is being judged yet. The criteria are locked in config/criteria.json before it does."));
+  } else {
+    if (c.stop_flag) cr.appendChild(el("div", { class: "alert" }, c.stop_flag));
+    c.items.forEach(i => { const r = el("div", { class: "crit" }); r.appendChild(el("span", { class: "st " + i.status }, i.status.toUpperCase()));
+      r.appendChild(el("span", {}, i.name + " — " + i.detail)); cr.appendChild(r); });
+    if (c.note) cr.appendChild(el("div", { class: "sub", style: "margin-top:8px" }, c.note));
+  }
+  const pb = document.getElementById("packetbox"); pb.replaceChildren();
+  const lp = d.latest_packet;
+  pb.appendChild(el("div", { class: "sub" }, lp ? "Latest packet: " + lp.date + " (" + lp.sha + ")." : "No packet yet. The AI is switched off or the first run has not happened."));
+  if (lp) { const a = el("a", { href: "packet.html" }, "Open today's packet page (copy, paste into Claude, save the reply)"); pb.appendChild(a); }
+}
 let DATA = null;
-document.getElementById("filter").addEventListener("change", () => DATA && render(DATA));
+["filter", "acctfilter", "tradedfilter"].forEach(id => document.getElementById(id).addEventListener("change", () => DATA && render(DATA)));
 fetch("data.json", { cache: "no-store" }).then(r => r.json()).then(d => { DATA = d; render(d); })
   .catch(() => { document.getElementById("updated").textContent = "No data.json yet. Run the daily job first."; });
 </script>
