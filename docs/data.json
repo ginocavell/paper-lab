@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T11:38:58+00:00",
+ "generated_at": "2026-12-12T02:38:09+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -9,6 +9,10 @@
   [
    "2026-12-10",
    97082.57
+  ],
+  [
+   "2026-12-11",
+   97342.02
   ]
  ],
  "accounts": {
@@ -17,6 +21,10 @@
    "series": [
     [
      "2026-12-10",
+     100000.0
+    ],
+    [
+     "2026-12-11",
      100000.0
     ]
    ],
@@ -59,10 +67,14 @@
     [
      "2026-12-10",
      100000.0
+    ],
+    [
+     "2026-12-11",
+     99934.48
     ]
    ],
-   "total_return": 0.0,
-   "max_drawdown": 0.0,
+   "total_return": -0.0006552000000000779,
+   "max_drawdown": -0.0006552000000000779,
    "predictions": 2,
    "resolved": 0,
    "hit_rate": null,
@@ -92,7 +104,18 @@
     },
     "calibration": []
    },
-   "positions": []
+   "positions": [
+    {
+     "symbol": "MRNA",
+     "qty": 13.0,
+     "avg_cost": 240.43
+    },
+    {
+     "symbol": "PANW",
+     "qty": 6.0,
+     "avg_cost": 439.13
+    }
+   ]
   },
   "random_control": {
    "start_cash": 100000.0,
@@ -104,9 +127,13 @@
     [
      "2026-12-10",
      99747.38
+    ],
+    [
+     "2026-12-11",
+     99829.82
     ]
    ],
-   "total_return": -0.002526199999999923,
+   "total_return": -0.0017017999999999756,
    "max_drawdown": -0.002526199999999923,
    "predictions": 2,
    "resolved": 0,
@@ -160,9 +187,13 @@
     [
      "2026-12-10",
      98011.78
+    ],
+    [
+     "2026-12-11",
+     98261.82
     ]
    ],
-   "total_return": -0.01988219999999996,
+   "total_return": -0.017381799999999892,
    "max_drawdown": -0.01988219999999996,
    "predictions": 0,
    "resolved": 0,
@@ -336,6 +367,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-10."
+  "125 stocks passed the liquidity filter on 2026-12-11."
  ]
 }
