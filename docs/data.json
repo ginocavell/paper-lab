@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T11:54:04+00:00",
+ "generated_at": "2026-12-15T16:06:48+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -13,6 +13,14 @@
   [
    "2026-12-11",
    97342.02
+  ],
+  [
+   "2026-12-14",
+   96244.88
+  ],
+  [
+   "2026-12-15",
+   95836.38
   ]
  ],
  "accounts": {
@@ -25,6 +33,10 @@
     ],
     [
      "2026-12-11",
+     100000.0
+    ],
+    [
+     "2026-12-14",
      100000.0
     ]
    ],
@@ -71,17 +83,21 @@
     [
      "2026-12-11",
      99934.48
+    ],
+    [
+     "2026-12-14",
+     99773.36
     ]
    ],
-   "total_return": -0.0006552000000000779,
-   "max_drawdown": -0.0006552000000000779,
-   "predictions": 2,
+   "total_return": -0.0022664000000000017,
+   "max_drawdown": -0.0022664000000000017,
+   "predictions": 4,
    "resolved": 0,
    "hit_rate": null,
    "avg_excess_vs_spy": null,
    "avg_brier": null,
    "stats": {
-    "predictions": 2,
+    "predictions": 4,
     "resolved": 0,
     "traded_resolved": 0,
     "hit_rate": null,
@@ -131,17 +147,21 @@
     [
      "2026-12-11",
      99829.82
+    ],
+    [
+     "2026-12-14",
+     99599.17
     ]
    ],
-   "total_return": -0.0017017999999999756,
-   "max_drawdown": -0.002526199999999923,
-   "predictions": 2,
+   "total_return": -0.004008299999999965,
+   "max_drawdown": -0.004008299999999965,
+   "predictions": 4,
    "resolved": 0,
    "hit_rate": null,
    "avg_excess_vs_spy": null,
    "avg_brier": null,
    "stats": {
-    "predictions": 2,
+    "predictions": 4,
     "resolved": 0,
     "traded_resolved": 0,
     "hit_rate": null,
@@ -191,10 +211,14 @@
     [
      "2026-12-11",
      98261.82
+    ],
+    [
+     "2026-12-14",
+     97204.47
     ]
    ],
-   "total_return": -0.017381799999999892,
-   "max_drawdown": -0.01988219999999996,
+   "total_return": -0.027955300000000016,
+   "max_drawdown": -0.027955300000000016,
    "predictions": 0,
    "resolved": 0,
    "hit_rate": null,
@@ -234,6 +258,126 @@
   }
  },
  "predictions": [
+  {
+   "id": 8,
+   "account": "momentum_rule",
+   "created_date": "2026-12-14",
+   "symbol": "CELH",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Rule: top 2 by 60-day momentum (skipping last 5 days). Momentum was +31.1%. No discretion.",
+   "inputs_snapshot": "{\"features\": {\"adv_dollar\": 11572460.567, \"date\": \"2026-12-14\", \"day_ret\": -0.05863, \"dist_high_20\": -0.07004, \"gap\": 0.03588, \"mom\": 0.31129, \"n_bars\": 67, \"price\": 34.52, \"ret_1d\": -0.02486, \"ret_20d\": 0.0651, \"ret_5d\": -0.03305, \"symbol\": \"CELH\", \"vol_20\": 0.04285, \"vol_ratio\": 0.74026}, \"rule\": \"momentum\"}",
+   "model_version": "momentum-rule-v1",
+   "hash": "b32bb752359d533ea3058e972ca4b92fe8dd857a848f62f3d4e80438cb87b0c7",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
+  {
+   "id": 7,
+   "account": "momentum_rule",
+   "created_date": "2026-12-14",
+   "symbol": "REGN",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Rule: top 2 by 60-day momentum (skipping last 5 days). Momentum was +32.7%. No discretion.",
+   "inputs_snapshot": "{\"features\": {\"adv_dollar\": 37467517.288, \"date\": \"2026-12-14\", \"day_ret\": -0.00774, \"dist_high_20\": -0.02916, \"gap\": 0.00297, \"mom\": 0.32682, \"n_bars\": 67, \"price\": 1035.73, \"ret_1d\": -0.00479, \"ret_20d\": 0.0849, \"ret_5d\": 0.00015, \"symbol\": \"REGN\", \"vol_20\": 0.0174, \"vol_ratio\": 0.7137}, \"rule\": \"momentum\"}",
+   "model_version": "momentum-rule-v1",
+   "hash": "ec011cbdf038c6d1f466ac1cfde06494a9ad4cc919bf36ab62c7bbc5eca87d1f",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
+  {
+   "id": 6,
+   "account": "random_control",
+   "created_date": "2026-12-14",
+   "symbol": "JPM",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Random control pick. No view; exists as the benchmark the AI must beat.",
+   "inputs_snapshot": "{\"last_close\": 294.045, \"method\": \"seeded random sample of universe\"}",
+   "model_version": "random-control-v1",
+   "hash": "935e8b65e3fb89191c1e92b8c3f63452412066af19adb0827e0de29bea479fc0",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
+  {
+   "id": 5,
+   "account": "random_control",
+   "created_date": "2026-12-14",
+   "symbol": "LOW",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Random control pick. No view; exists as the benchmark the AI must beat.",
+   "inputs_snapshot": "{\"last_close\": 224.92, \"method\": \"seeded random sample of universe\"}",
+   "model_version": "random-control-v1",
+   "hash": "2593e285b104f82efea7189dd6008720850c6d470648b974dd3b21d45feec7e2",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
   {
    "id": 4,
    "account": "momentum_rule",
@@ -367,6 +511,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-11."
+  "125 stocks passed the liquidity filter on 2026-12-14."
  ]
 }
