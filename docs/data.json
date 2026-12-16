@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T16:06:48+00:00",
+ "generated_at": "2026-12-16T09:54:40+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -20,7 +20,7 @@
   ],
   [
    "2026-12-15",
-   95836.38
+   95019.39
   ]
  ],
  "accounts": {
@@ -38,17 +38,21 @@
     [
      "2026-12-14",
      100000.0
+    ],
+    [
+     "2026-12-15",
+     100000.0
     ]
    ],
    "total_return": 0.0,
    "max_drawdown": 0.0,
-   "predictions": 0,
+   "predictions": 1,
    "resolved": 0,
    "hit_rate": null,
    "avg_excess_vs_spy": null,
    "avg_brier": null,
    "stats": {
-    "predictions": 0,
+    "predictions": 1,
     "resolved": 0,
     "traded_resolved": 0,
     "hit_rate": null,
@@ -87,10 +91,14 @@
     [
      "2026-12-14",
      99773.36
+    ],
+    [
+     "2026-12-15",
+     99491.08
     ]
    ],
-   "total_return": -0.0022664000000000017,
-   "max_drawdown": -0.0022664000000000017,
+   "total_return": -0.005089200000000016,
+   "max_drawdown": -0.005089200000000016,
    "predictions": 4,
    "resolved": 0,
    "hit_rate": null,
@@ -122,6 +130,11 @@
    },
    "positions": [
     {
+     "symbol": "CELH",
+     "qty": 101.0,
+     "avg_cost": 34.59
+    },
+    {
      "symbol": "MRNA",
      "qty": 13.0,
      "avg_cost": 240.43
@@ -130,6 +143,11 @@
      "symbol": "PANW",
      "qty": 6.0,
      "avg_cost": 439.13
+    },
+    {
+     "symbol": "REGN",
+     "qty": 8.0,
+     "avg_cost": 1040.59
     }
    ]
   },
@@ -151,10 +169,14 @@
     [
      "2026-12-14",
      99599.17
+    ],
+    [
+     "2026-12-15",
+     99088.21
     ]
    ],
-   "total_return": -0.004008299999999965,
-   "max_drawdown": -0.004008299999999965,
+   "total_return": -0.009117899999999901,
+   "max_drawdown": -0.009117899999999901,
    "predictions": 4,
    "resolved": 0,
    "hit_rate": null,
@@ -191,6 +213,16 @@
      "avg_cost": 349.3
     },
     {
+     "symbol": "JPM",
+     "qty": 16.0,
+     "avg_cost": 292.45
+    },
+    {
+     "symbol": "LOW",
+     "qty": 22.0,
+     "avg_cost": 225.32
+    },
+    {
      "symbol": "NVDA",
      "qty": 37.0,
      "avg_cost": 130.74
@@ -215,10 +247,14 @@
     [
      "2026-12-14",
      97204.47
+    ],
+    [
+     "2026-12-15",
+     96023.43
     ]
    ],
-   "total_return": -0.027955300000000016,
-   "max_drawdown": -0.027955300000000016,
+   "total_return": -0.039765700000000015,
+   "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
    "hit_rate": null,
@@ -258,6 +294,36 @@
   }
  },
  "predictions": [
+  {
+   "id": 9,
+   "account": "gap_rule",
+   "created_date": "2026-12-15",
+   "symbol": "ORCL",
+   "direction": "up",
+   "horizon_days": 5,
+   "confidence": 0.5,
+   "thesis": "Rule: gapped up 4.4% at the open on 2.5x normal volume and held the gain through the close. Buy and hold for the post-surprise drift. No discretion.",
+   "inputs_snapshot": "{\"features\": {\"adv_dollar\": 117428502.95175, \"date\": \"2026-12-15\", \"day_ret\": 0.05356, \"dist_high_20\": -0.10319, \"gap\": 0.04373, \"mom\": -0.32561, \"n_bars\": 67, \"price\": 108.38, \"ret_1d\": 0.09963, \"ret_20d\": -0.09008, \"ret_5d\": 0.11479, \"symbol\": \"ORCL\", \"vol_20\": 0.05268, \"vol_ratio\": 2.53771}, \"rule\": \"gap\"}",
+   "model_version": "gap-rule-v1",
+   "hash": "ad34e76a82756d02eead8e35c5ec7e8efb953ed912da86b527f74c3cfc3edced",
+   "status": "open",
+   "entry_date": null,
+   "entry_price": null,
+   "exit_date": null,
+   "exit_price": null,
+   "ret": null,
+   "spy_ret": null,
+   "excess": null,
+   "hit": null,
+   "brier": null,
+   "takeaway": null,
+   "takeaway_date": null,
+   "sector_ret": null,
+   "excess_sector": null,
+   "traded": true,
+   "blocked": null,
+   "target": "relative"
+  },
   {
    "id": 8,
    "account": "momentum_rule",
@@ -511,6 +577,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-14."
+  "125 stocks passed the liquidity filter on 2026-12-15."
  ]
 }
