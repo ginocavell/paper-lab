@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:54:40+00:00",
+ "generated_at": "2026-12-17T02:36:21+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -21,6 +21,10 @@
   [
    "2026-12-15",
    95019.39
+  ],
+  [
+   "2026-12-16",
+   96066.85
   ]
  ],
  "accounts": {
@@ -42,9 +46,13 @@
     [
      "2026-12-15",
      100000.0
+    ],
+    [
+     "2026-12-16",
+     100005.51
     ]
    ],
-   "total_return": 0.0,
+   "total_return": 5.5099999999974614e-05,
    "max_drawdown": 0.0,
    "predictions": 1,
    "resolved": 0,
@@ -75,7 +83,13 @@
     },
     "calibration": []
    },
-   "positions": []
+   "positions": [
+    {
+     "symbol": "ORCL",
+     "qty": 26.0,
+     "avg_cost": 112.21
+    }
+   ]
   },
   "momentum_rule": {
    "start_cash": 100000.0,
@@ -95,9 +109,13 @@
     [
      "2026-12-15",
      99491.08
+    ],
+    [
+     "2026-12-16",
+     99623.17
     ]
    ],
-   "total_return": -0.005089200000000016,
+   "total_return": -0.0037683000000000577,
    "max_drawdown": -0.005089200000000016,
    "predictions": 4,
    "resolved": 0,
@@ -135,11 +153,6 @@
      "avg_cost": 34.59
     },
     {
-     "symbol": "MRNA",
-     "qty": 13.0,
-     "avg_cost": 240.43
-    },
-    {
      "symbol": "PANW",
      "qty": 6.0,
      "avg_cost": 439.13
@@ -173,38 +186,49 @@
     [
      "2026-12-15",
      99088.21
+    ],
+    [
+     "2026-12-16",
+     99199.39
     ]
    ],
-   "total_return": -0.009117899999999901,
+   "total_return": -0.008006100000000016,
    "max_drawdown": -0.009117899999999901,
    "predictions": 4,
-   "resolved": 0,
-   "hit_rate": null,
-   "avg_excess_vs_spy": null,
-   "avg_brier": null,
+   "resolved": 2,
+   "hit_rate": 0.0,
+   "avg_excess_vs_spy": -0.028365582214361418,
+   "avg_brier": 0.25,
    "stats": {
     "predictions": 4,
-    "resolved": 0,
-    "traded_resolved": 0,
-    "hit_rate": null,
-    "beat_spy_rate": null,
-    "avg_excess_vs_spy": null,
-    "median_excess_vs_spy": null,
-    "avg_excess_vs_sector": null,
-    "excess_stdev": null,
+    "resolved": 2,
+    "traded_resolved": 2,
+    "hit_rate": 0.0,
+    "beat_spy_rate": 0.0,
+    "avg_excess_vs_spy": -0.028365582214361418,
+    "median_excess_vs_spy": -0.028365582214361418,
+    "avg_excess_vs_sector": -0.04074912664022906,
+    "excess_stdev": 0.0003183431738391655,
     "top5_share_of_excess": null,
-    "avg_excess_traded": null,
+    "avg_excess_traded": -0.028365582214361418,
     "avg_excess_not_traded": null,
-    "avg_brier": null,
-    "distinct_days": 0,
-    "distinct_stock_weeks": 0,
+    "avg_brier": 0.25,
+    "distinct_days": 1,
+    "distinct_stock_weeks": 2,
     "ic": {
      "days": 0,
      "mean": null,
      "t": null,
      "t_conservative": null
     },
-    "calibration": []
+    "calibration": [
+     {
+      "range": "0.00-0.55",
+      "n": 2,
+      "avg_confidence": 0.5,
+      "hit_rate": 0.0
+     }
+    ]
    },
    "positions": [
     {
@@ -251,9 +275,13 @@
     [
      "2026-12-15",
      96023.43
+    ],
+    [
+     "2026-12-16",
+     97032.9
     ]
    ],
-   "total_return": -0.039765700000000015,
+   "total_return": -0.029671000000000003,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -516,20 +544,20 @@
    "inputs_snapshot": "{\"last_close\": 132.89, \"method\": \"seeded random sample of universe\"}",
    "model_version": "random-control-v1",
    "hash": "73e36556ab6709968dc5b8f133ded11c96630c1b11821e7993099461994ffe28",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-10",
+   "entry_price": 130.735335,
+   "exit_date": "2026-12-16",
+   "exit_price": 123.06,
+   "ret": -0.058708955769302795,
+   "spy_ret": -0.0305684761719075,
+   "excess": -0.028140479597395296,
+   "hit": 0,
+   "brier": 0.25,
+   "takeaway": "Outcome: NVDA fell 5.9% over 5 trading days vs SPY -3.1%. Call was wrong (moved the called way). Sector fund returned -1.5% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: control pick with no real thesis, so this result is noise by construction.",
+   "takeaway_date": "2026-12-16",
+   "sector_ret": -0.015166771554436687,
+   "excess_sector": -0.04354218421486611,
    "traded": true,
    "blocked": null,
    "target": "absolute"
@@ -546,20 +574,20 @@
    "inputs_snapshot": "{\"last_close\": 350.655, \"method\": \"seeded random sample of universe\"}",
    "model_version": "random-control-v1",
    "hash": "e7380e8c16013e50da64a6976df979335a69f89db0d18fc0a7edf6940b7f9cb9",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-10",
+   "entry_price": 349.30456499999997,
+   "exit_date": "2026-12-16",
+   "exit_price": 328.64,
+   "ret": -0.05915916100323504,
+   "spy_ret": -0.0305684761719075,
+   "excess": -0.02859068483132754,
+   "hit": 0,
+   "brier": 0.25,
+   "takeaway": "Outcome: HD fell 5.9% over 5 trading days vs SPY -3.1%. Call was wrong (moved the called way). Sector fund returned -2.1% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: control pick with no real thesis, so this result is noise by construction.",
+   "takeaway_date": "2026-12-16",
+   "sector_ret": -0.021203091937643026,
+   "excess_sector": -0.03795606906559201,
    "traded": true,
    "blocked": null,
    "target": "absolute"
@@ -577,6 +605,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-15."
+  "125 stocks passed the liquidity filter on 2026-12-16."
  ]
 }
