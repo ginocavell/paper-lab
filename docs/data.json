@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T02:36:21+00:00",
+ "generated_at": "2026-12-18T01:35:29+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -25,6 +25,10 @@
   [
    "2026-12-16",
    96066.85
+  ],
+  [
+   "2026-12-17",
+   99235.45
   ]
  ],
  "accounts": {
@@ -50,9 +54,13 @@
     [
      "2026-12-16",
      100005.51
+    ],
+    [
+     "2026-12-17",
+     100204.67
     ]
    ],
-   "total_return": 5.5099999999974614e-05,
+   "total_return": 0.002046699999999957,
    "max_drawdown": 0.0,
    "predictions": 1,
    "resolved": 0,
@@ -113,38 +121,49 @@
     [
      "2026-12-16",
      99623.17
+    ],
+    [
+     "2026-12-17",
+     99728.75
     ]
    ],
-   "total_return": -0.0037683000000000577,
+   "total_return": -0.0027125000000000066,
    "max_drawdown": -0.005089200000000016,
    "predictions": 4,
-   "resolved": 0,
-   "hit_rate": null,
-   "avg_excess_vs_spy": null,
-   "avg_brier": null,
+   "resolved": 2,
+   "hit_rate": 0.5,
+   "avg_excess_vs_spy": 0.010269844460780608,
+   "avg_brier": 0.25,
    "stats": {
     "predictions": 4,
-    "resolved": 0,
-    "traded_resolved": 0,
-    "hit_rate": null,
-    "beat_spy_rate": null,
-    "avg_excess_vs_spy": null,
-    "median_excess_vs_spy": null,
-    "avg_excess_vs_sector": null,
-    "excess_stdev": null,
+    "resolved": 2,
+    "traded_resolved": 2,
+    "hit_rate": 0.5,
+    "beat_spy_rate": 0.5,
+    "avg_excess_vs_spy": 0.010269844460780608,
+    "median_excess_vs_spy": 0.010269844460780608,
+    "avg_excess_vs_sector": 0.002243996825828487,
+    "excess_stdev": 0.038937605849848206,
     "top5_share_of_excess": null,
-    "avg_excess_traded": null,
+    "avg_excess_traded": 0.010269844460780608,
     "avg_excess_not_traded": null,
-    "avg_brier": null,
-    "distinct_days": 0,
-    "distinct_stock_weeks": 0,
+    "avg_brier": 0.25,
+    "distinct_days": 1,
+    "distinct_stock_weeks": 2,
     "ic": {
      "days": 0,
      "mean": null,
      "t": null,
      "t_conservative": null
     },
-    "calibration": []
+    "calibration": [
+     {
+      "range": "0.00-0.55",
+      "n": 2,
+      "avg_confidence": 0.5,
+      "hit_rate": 0.5
+     }
+    ]
    },
    "positions": [
     {
@@ -190,9 +209,13 @@
     [
      "2026-12-16",
      99199.39
+    ],
+    [
+     "2026-12-17",
+     99547.76
     ]
    ],
-   "total_return": -0.008006100000000016,
+   "total_return": -0.0045224000000000375,
    "max_drawdown": -0.009117899999999901,
    "predictions": 4,
    "resolved": 2,
@@ -232,11 +255,6 @@
    },
    "positions": [
     {
-     "symbol": "HD",
-     "qty": 14.0,
-     "avg_cost": 349.3
-    },
-    {
      "symbol": "JPM",
      "qty": 16.0,
      "avg_cost": 292.45
@@ -245,11 +263,6 @@
      "symbol": "LOW",
      "qty": 22.0,
      "avg_cost": 225.32
-    },
-    {
-     "symbol": "NVDA",
-     "qty": 37.0,
-     "avg_cost": 130.74
     }
    ]
   },
@@ -279,9 +292,13 @@
     [
      "2026-12-16",
      97032.9
+    ],
+    [
+     "2026-12-17",
+     100086.58
     ]
    ],
-   "total_return": -0.029671000000000003,
+   "total_return": 0.0008657999999999166,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -484,20 +501,20 @@
    "inputs_snapshot": "{\"features\": {\"adv_dollar\": 159550971.90375, \"date\": \"2026-12-10\", \"day_ret\": -0.02073, \"dist_high_20\": -0.08721, \"gap\": -0.016, \"mom\": 0.37863, \"n_bars\": 67, \"price\": 439.175, \"ret_1d\": -0.03639, \"ret_20d\": 0.31336, \"ret_5d\": -0.0493, \"symbol\": \"PANW\", \"vol_20\": 0.05184, \"vol_ratio\": 1.06724}, \"rule\": \"momentum\"}",
    "model_version": "momentum-rule-v1",
    "hash": "bca498bcc81a4803ead9e6cccd60eee2c5e3efe802aff353fc64f3cfe2a8318e",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-11",
+   "entry_price": 439.12770500000005,
+   "exit_date": "2026-12-17",
+   "exit_price": 465.83,
+   "ret": 0.06080758443605805,
+   "spy_ret": 0.023004694835680795,
+   "excess": 0.037802889600377254,
+   "hit": 1,
+   "brier": 0.25,
+   "takeaway": "Outcome: PANW rose 6.1% over 5 trading days vs SPY +2.3%. Call was correct (beat/lagged the market as called). Sector fund returned +7.3% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: judge the reasoning against the saved snapshot, not the result. One outcome is not evidence of skill.",
+   "takeaway_date": "2026-12-17",
+   "sector_ret": 0.07340639387847725,
+   "excess_sector": -0.012598809442419201,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -514,20 +531,20 @@
    "inputs_snapshot": "{\"features\": {\"adv_dollar\": 67465139.6845, \"date\": \"2026-12-10\", \"day_ret\": -0.03475, \"dist_high_20\": -0.12039, \"gap\": -0.01282, \"mom\": 0.8148, \"n_bars\": 67, \"price\": 238.63, \"ret_1d\": -0.04712, \"ret_20d\": -0.04043, \"ret_5d\": -0.0302, \"symbol\": \"MRNA\", \"vol_20\": 0.04577, \"vol_ratio\": 0.42689}, \"rule\": \"momentum\"}",
    "model_version": "momentum-rule-v1",
    "hash": "463554e3b409f79adc4b32fa7ad493b501d4e2316aee2ad8b126bb3fa387fef3",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-11",
+   "entry_price": 240.429575,
+   "exit_date": "2026-12-17",
+   "exit_price": 241.81,
+   "ret": 0.005741494156864757,
+   "spy_ret": 0.023004694835680795,
+   "excess": -0.017263200678816037,
+   "hit": 0,
+   "brier": 0.25,
+   "takeaway": "Outcome: MRNA rose 0.6% over 5 trading days vs SPY +2.3%. Call was wrong (beat/lagged the market as called). Sector fund returned -1.1% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: judge the reasoning against the saved snapshot, not the result. One outcome is not evidence of skill.",
+   "takeaway_date": "2026-12-17",
+   "sector_ret": -0.011345308937211418,
+   "excess_sector": 0.017086803094076175,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -605,6 +622,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-16."
+  "125 stocks passed the liquidity filter on 2026-12-17."
  ]
 }
