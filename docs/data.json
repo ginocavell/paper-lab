@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T03:24:04+00:00",
+ "generated_at": "2026-12-23T02:39:33+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -37,6 +37,10 @@
   [
    "2026-12-21",
    101286.24
+  ],
+  [
+   "2026-12-22",
+   100880.57
   ]
  ],
  "accounts": {
@@ -74,38 +78,49 @@
     [
      "2026-12-21",
      100228.85
+    ],
+    [
+     "2026-12-22",
+     100151.89
     ]
    ],
-   "total_return": 0.0022885000000001376,
-   "max_drawdown": 0.0,
+   "total_return": 0.0015188999999999897,
+   "max_drawdown": -0.0007678427917711117,
    "predictions": 1,
-   "resolved": 0,
-   "hit_rate": null,
-   "avg_excess_vs_spy": null,
-   "avg_brier": null,
+   "resolved": 1,
+   "hit_rate": 0.0,
+   "avg_excess_vs_spy": -0.00433623703350694,
+   "avg_brier": 0.25,
    "stats": {
     "predictions": 1,
-    "resolved": 0,
-    "traded_resolved": 0,
-    "hit_rate": null,
-    "beat_spy_rate": null,
-    "avg_excess_vs_spy": null,
-    "median_excess_vs_spy": null,
-    "avg_excess_vs_sector": null,
+    "resolved": 1,
+    "traded_resolved": 1,
+    "hit_rate": 0.0,
+    "beat_spy_rate": 0.0,
+    "avg_excess_vs_spy": -0.00433623703350694,
+    "median_excess_vs_spy": -0.00433623703350694,
+    "avg_excess_vs_sector": -0.009188631868073172,
     "excess_stdev": null,
     "top5_share_of_excess": null,
-    "avg_excess_traded": null,
+    "avg_excess_traded": -0.00433623703350694,
     "avg_excess_not_traded": null,
-    "avg_brier": null,
-    "distinct_days": 0,
-    "distinct_stock_weeks": 0,
+    "avg_brier": 0.25,
+    "distinct_days": 1,
+    "distinct_stock_weeks": 1,
     "ic": {
      "days": 0,
      "mean": null,
      "t": null,
      "t_conservative": null
     },
-    "calibration": []
+    "calibration": [
+     {
+      "range": "0.00-0.55",
+      "n": 1,
+      "avg_confidence": 0.5,
+      "hit_rate": 0.0
+     }
+    ]
    },
    "positions": [
     {
@@ -149,9 +164,13 @@
     [
      "2026-12-21",
      99820.31
+    ],
+    [
+     "2026-12-22",
+     99823.1
     ]
    ],
-   "total_return": -0.0017968999999999902,
+   "total_return": -0.0017689999999999095,
    "max_drawdown": -0.005089200000000016,
    "predictions": 6,
    "resolved": 4,
@@ -191,14 +210,14 @@
    },
    "positions": [
     {
-     "symbol": "CELH",
-     "qty": 101.0,
-     "avg_cost": 34.59
+     "symbol": "CHWY",
+     "qty": 78.0,
+     "avg_cost": 28.15
     },
     {
-     "symbol": "REGN",
-     "qty": 8.0,
-     "avg_cost": 1040.59
+     "symbol": "MRNA",
+     "qty": 13.0,
+     "avg_cost": 251.68
     }
    ]
   },
@@ -240,9 +259,13 @@
     [
      "2026-12-21",
      99631.01
+    ],
+    [
+     "2026-12-22",
+     99624.01
     ]
    ],
-   "total_return": -0.0036899000000000237,
+   "total_return": -0.003759900000000038,
    "max_drawdown": -0.009117899999999901,
    "predictions": 6,
    "resolved": 4,
@@ -282,14 +305,14 @@
    },
    "positions": [
     {
-     "symbol": "JPM",
-     "qty": 16.0,
-     "avg_cost": 292.45
+     "symbol": "FANG",
+     "qty": 29.0,
+     "avg_cost": 174.64
     },
     {
-     "symbol": "LOW",
-     "qty": 22.0,
-     "avg_cost": 225.32
+     "symbol": "NEE",
+     "qty": 60.0,
+     "avg_cost": 82.62
     }
    ]
   },
@@ -331,9 +354,13 @@
     [
      "2026-12-21",
      101746.42
+    ],
+    [
+     "2026-12-22",
+     101356.73
     ]
    ],
-   "total_return": 0.01746420000000004,
+   "total_return": 0.01356730000000006,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -506,20 +533,20 @@
    "inputs_snapshot": "{\"features\": {\"adv_dollar\": 117428502.95175, \"date\": \"2026-12-15\", \"day_ret\": 0.05356, \"dist_high_20\": -0.10319, \"gap\": 0.04373, \"mom\": -0.32561, \"n_bars\": 67, \"price\": 108.38, \"ret_1d\": 0.09963, \"ret_20d\": -0.09008, \"ret_5d\": 0.11479, \"symbol\": \"ORCL\", \"vol_20\": 0.05268, \"vol_ratio\": 2.53771}, \"rule\": \"gap\"}",
    "model_version": "gap-rule-v1",
    "hash": "ad34e76a82756d02eead8e35c5ec7e8efb953ed912da86b527f74c3cfc3edced",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-16",
+   "entry_price": 112.20806000000002,
+   "exit_date": "2026-12-22",
+   "exit_price": 118.05,
+   "ret": 0.05206346139484075,
+   "spy_ret": 0.05639969842834769,
+   "excess": -0.00433623703350694,
+   "hit": 0,
+   "brier": 0.25,
+   "takeaway": "Outcome: ORCL rose 5.2% over 5 trading days vs SPY +5.6%. Call was wrong (beat/lagged the market as called). Sector fund returned +6.1% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: judge the reasoning against the saved snapshot, not the result. One outcome is not evidence of skill.",
+   "takeaway_date": "2026-12-22",
+   "sector_ret": 0.06125209326291392,
+   "excess_sector": -0.009188631868073172,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -777,6 +804,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-21."
+  "125 stocks passed the liquidity filter on 2026-12-22."
  ]
 }
