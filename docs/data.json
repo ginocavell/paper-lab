@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T02:39:33+00:00",
+ "generated_at": "2026-12-24T02:49:08+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -41,6 +41,10 @@
   [
    "2026-12-22",
    100880.57
+  ],
+  [
+   "2026-12-23",
+   101691.91
   ]
  ],
  "accounts": {
@@ -82,10 +86,14 @@
     [
      "2026-12-22",
      100151.89
+    ],
+    [
+     "2026-12-23",
+     100112.76
     ]
    ],
-   "total_return": 0.0015188999999999897,
-   "max_drawdown": -0.0007678427917711117,
+   "total_return": 0.0011276000000000064,
+   "max_drawdown": -0.0011582493463709875,
    "predictions": 1,
    "resolved": 1,
    "hit_rate": 0.0,
@@ -122,13 +130,7 @@
      }
     ]
    },
-   "positions": [
-    {
-     "symbol": "ORCL",
-     "qty": 26.0,
-     "avg_cost": 112.21
-    }
-   ]
+   "positions": []
   },
   "momentum_rule": {
    "start_cash": 100000.0,
@@ -168,9 +170,13 @@
     [
      "2026-12-22",
      99823.1
+    ],
+    [
+     "2026-12-23",
+     99838.57
     ]
    ],
-   "total_return": -0.0017689999999999095,
+   "total_return": -0.0016142999999999574,
    "max_drawdown": -0.005089200000000016,
    "predictions": 6,
    "resolved": 4,
@@ -263,9 +269,13 @@
     [
      "2026-12-22",
      99624.01
+    ],
+    [
+     "2026-12-23",
+     99626.7
     ]
    ],
-   "total_return": -0.003759900000000038,
+   "total_return": -0.0037329999999999863,
    "max_drawdown": -0.009117899999999901,
    "predictions": 6,
    "resolved": 4,
@@ -358,9 +368,13 @@
     [
      "2026-12-22",
      101356.73
+    ],
+    [
+     "2026-12-23",
+     102136.11
     ]
    ],
-   "total_return": 0.01356730000000006,
+   "total_return": 0.021361100000000022,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -804,6 +818,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-22."
+  "125 stocks passed the liquidity filter on 2026-12-23."
  ]
 }
