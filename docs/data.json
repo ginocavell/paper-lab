@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T02:49:08+00:00",
+ "generated_at": "2026-12-25T02:40:52+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -45,6 +45,10 @@
   [
    "2026-12-23",
    101691.91
+  ],
+  [
+   "2026-12-24",
+   102467.26
   ]
  ],
  "accounts": {
@@ -89,6 +93,10 @@
     ],
     [
      "2026-12-23",
+     100112.76
+    ],
+    [
+     "2026-12-24",
      100112.76
     ]
    ],
@@ -174,9 +182,13 @@
     [
      "2026-12-23",
      99838.57
+    ],
+    [
+     "2026-12-24",
+     99821.67
     ]
    ],
-   "total_return": -0.0016142999999999574,
+   "total_return": -0.0017833000000000432,
    "max_drawdown": -0.005089200000000016,
    "predictions": 6,
    "resolved": 4,
@@ -273,9 +285,13 @@
     [
      "2026-12-23",
      99626.7
+    ],
+    [
+     "2026-12-24",
+     99732.82
     ]
    ],
-   "total_return": -0.0037329999999999863,
+   "total_return": -0.002671799999999891,
    "max_drawdown": -0.009117899999999901,
    "predictions": 6,
    "resolved": 4,
@@ -372,9 +388,13 @@
     [
      "2026-12-23",
      102136.11
+    ],
+    [
+     "2026-12-24",
+     102880.91
     ]
    ],
-   "total_return": 0.021361100000000022,
+   "total_return": 0.028809100000000143,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -818,6 +838,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-23."
+  "125 stocks passed the liquidity filter on 2026-12-24."
  ]
 }
