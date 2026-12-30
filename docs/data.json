@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T04:17:11+00:00",
+ "generated_at": "2026-12-30T02:51:26+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -53,6 +53,10 @@
   [
    "2026-12-28",
    102266.5
+  ],
+  [
+   "2026-12-29",
+   101931.44
   ]
  ],
  "accounts": {
@@ -105,6 +109,10 @@
     ],
     [
      "2026-12-28",
+     100112.76
+    ],
+    [
+     "2026-12-29",
      100112.76
     ]
    ],
@@ -198,31 +206,35 @@
     [
      "2026-12-28",
      99558.29
+    ],
+    [
+     "2026-12-29",
+     99868.33
     ]
    ],
-   "total_return": -0.004417100000000063,
+   "total_return": -0.0013166999999999485,
    "max_drawdown": -0.005089200000000016,
    "predictions": 8,
-   "resolved": 4,
-   "hit_rate": 0.25,
-   "avg_excess_vs_spy": -0.024472373292084487,
+   "resolved": 6,
+   "hit_rate": 0.16666666666666666,
+   "avg_excess_vs_spy": -0.03281664167934153,
    "avg_brier": 0.25,
    "stats": {
     "predictions": 8,
-    "resolved": 4,
-    "traded_resolved": 4,
-    "hit_rate": 0.25,
-    "beat_spy_rate": 0.25,
-    "avg_excess_vs_spy": -0.024472373292084487,
+    "resolved": 6,
+    "traded_resolved": 6,
+    "hit_rate": 0.16666666666666666,
+    "beat_spy_rate": 0.16666666666666666,
+    "avg_excess_vs_spy": -0.03281664167934153,
     "median_excess_vs_spy": -0.036947651191067965,
-    "avg_excess_vs_sector": -0.002180608045997373,
-    "excess_stdev": 0.04603463344507543,
+    "avg_excess_vs_sector": -0.01692872924093523,
+    "excess_stdev": 0.044320325718468924,
     "top5_share_of_excess": null,
-    "avg_excess_traded": -0.024472373292084487,
+    "avg_excess_traded": -0.03281664167934153,
     "avg_excess_not_traded": null,
     "avg_brier": 0.25,
-    "distinct_days": 2,
-    "distinct_stock_weeks": 4,
+    "distinct_days": 3,
+    "distinct_stock_weeks": 6,
     "ic": {
      "days": 0,
      "mean": null,
@@ -232,13 +244,18 @@
     "calibration": [
      {
       "range": "0.00-0.55",
-      "n": 4,
+      "n": 6,
       "avg_confidence": 0.5,
-      "hit_rate": 0.25
+      "hit_rate": 0.16666666666666666
      }
     ]
    },
    "positions": [
+    {
+     "symbol": "CELH",
+     "qty": 119.0,
+     "avg_cost": 32.93
+    },
     {
      "symbol": "CHWY",
      "qty": 78.0,
@@ -248,6 +265,11 @@
      "symbol": "MRNA",
      "qty": 13.0,
      "avg_cost": 251.68
+    },
+    {
+     "symbol": "REGN",
+     "qty": 9.0,
+     "avg_cost": 1039.68
     }
    ]
   },
@@ -305,31 +327,35 @@
     [
      "2026-12-28",
      99745.09
+    ],
+    [
+     "2026-12-29",
+     99752.57
     ]
    ],
-   "total_return": -0.002549100000000082,
+   "total_return": -0.0024742999999999293,
    "max_drawdown": -0.009117899999999901,
    "predictions": 8,
-   "resolved": 4,
-   "hit_rate": 0.0,
-   "avg_excess_vs_spy": -0.03658635798125051,
+   "resolved": 6,
+   "hit_rate": 0.3333333333333333,
+   "avg_excess_vs_spy": -0.022804604315093808,
    "avg_brier": 0.25,
    "stats": {
     "predictions": 8,
-    "resolved": 4,
-    "traded_resolved": 4,
-    "hit_rate": 0.0,
-    "beat_spy_rate": 0.0,
-    "avg_excess_vs_spy": -0.03658635798125051,
-    "median_excess_vs_spy": -0.028365582214361418,
-    "avg_excess_vs_sector": -0.02803686971418315,
-    "excess_stdev": 0.03750300035494856,
+    "resolved": 6,
+    "traded_resolved": 6,
+    "hit_rate": 0.3333333333333333,
+    "beat_spy_rate": 0.3333333333333333,
+    "avg_excess_vs_spy": -0.022804604315093808,
+    "median_excess_vs_spy": -0.014256135924983149,
+    "avg_excess_vs_sector": -0.021031429789001688,
+    "excess_stdev": 0.03612480404921888,
     "top5_share_of_excess": null,
-    "avg_excess_traded": -0.03658635798125051,
+    "avg_excess_traded": -0.022804604315093808,
     "avg_excess_not_traded": null,
     "avg_brier": 0.25,
-    "distinct_days": 2,
-    "distinct_stock_weeks": 4,
+    "distinct_days": 3,
+    "distinct_stock_weeks": 6,
     "ic": {
      "days": 0,
      "mean": null,
@@ -339,9 +365,9 @@
     "calibration": [
      {
       "range": "0.00-0.55",
-      "n": 4,
+      "n": 6,
       "avg_confidence": 0.5,
-      "hit_rate": 0.0
+      "hit_rate": 0.3333333333333333
      }
     ]
    },
@@ -350,6 +376,16 @@
      "symbol": "FANG",
      "qty": 29.0,
      "avg_cost": 174.64
+    },
+    {
+     "symbol": "ISRG",
+     "qty": 11.0,
+     "avg_cost": 435.38
+    },
+    {
+     "symbol": "JPM",
+     "qty": 16.0,
+     "avg_cost": 311.55
     },
     {
      "symbol": "NEE",
@@ -412,9 +448,13 @@
     [
      "2026-12-28",
      102688.06
+    ],
+    [
+     "2026-12-29",
+     102366.2
     ]
    ],
-   "total_return": 0.02688059999999992,
+   "total_return": 0.023662000000000072,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -587,20 +627,20 @@
    "inputs_snapshot": "{\"features\": {\"adv_dollar\": 20420501.66525, \"date\": \"2026-12-21\", \"day_ret\": 0.06757, \"dist_high_20\": -0.00636, \"gap\": 0.00209, \"mom\": 0.33632, \"n_bars\": 67, \"price\": 28.125, \"ret_1d\": 0.0698, \"ret_20d\": 0.44231, \"ret_5d\": 0.02069, \"symbol\": \"CHWY\", \"vol_20\": 0.0679, \"vol_ratio\": 1.06907}, \"rule\": \"momentum\"}",
    "model_version": "momentum-rule-v1",
    "hash": "8857544790dc3b3b87894a0a4581dabb5a51bee6c4ca9cbb311dacb77cf714c5",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-22",
+   "entry_price": 28.150199999999998,
+   "exit_date": "2026-12-29",
+   "exit_price": 26.02,
+   "ret": -0.07567264175742971,
+   "spy_ret": 0.010084241143703876,
+   "excess": -0.08575688290113359,
+   "hit": 0,
+   "brier": 0.25,
+   "takeaway": "Outcome: CHWY fell 7.6% over 5 trading days vs SPY +1.0%. Call was wrong (beat/lagged the market as called). Sector fund returned +0.4% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: judge the reasoning against the saved snapshot, not the result. One outcome is not evidence of skill.",
+   "takeaway_date": "2026-12-29",
+   "sector_ret": 0.004451982192071213,
+   "excess_sector": -0.08012462394950093,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -617,20 +657,20 @@
    "inputs_snapshot": "{\"features\": {\"adv_dollar\": 76405592.803, \"date\": \"2026-12-21\", \"day_ret\": 0.00991, \"dist_high_20\": -0.13019, \"gap\": 0.01076, \"mom\": 0.47536, \"n_bars\": 67, \"price\": 245.66, \"ret_1d\": 0.02078, \"ret_20d\": 0.25883, \"ret_5d\": 0.0813, \"symbol\": \"MRNA\", \"vol_20\": 0.04423, \"vol_ratio\": 0.90476}, \"rule\": \"momentum\"}",
    "model_version": "momentum-rule-v1",
    "hash": "cf7d2d56603928d9b7ee75f415c055204a01e69a137a3a64ccef94acdb2a154b",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-22",
+   "entry_price": 251.677625,
+   "exit_date": "2026-12-29",
+   "exit_price": 250.88,
+   "ret": -0.0031692328628737387,
+   "spy_ret": 0.010084241143703876,
+   "excess": -0.013253474006577615,
+   "hit": 0,
+   "brier": 0.25,
+   "takeaway": "Outcome: MRNA fell 0.3% over 5 trading days vs SPY +1.0%. Call was wrong (beat/lagged the market as called). Sector fund returned +1.0% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: judge the reasoning against the saved snapshot, not the result. One outcome is not evidence of skill.",
+   "takeaway_date": "2026-12-29",
+   "sector_ret": 0.009556086449247214,
+   "excess_sector": -0.012725319312120953,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -647,20 +687,20 @@
    "inputs_snapshot": "{\"last_close\": 82.22, \"method\": \"seeded random sample of universe\"}",
    "model_version": "random-control-v1",
    "hash": "004f6b8eb38ebe38319cbc553820ce2104fedc4f0741d53c91782704d0283cb3",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-22",
+   "entry_price": 82.62375,
+   "exit_date": "2026-12-29",
+   "exit_price": 84.15,
+   "ret": 0.018472291562656062,
+   "spy_ret": 0.010084241143703876,
+   "excess": 0.008388050418952187,
+   "hit": 1,
+   "brier": 0.25,
+   "takeaway": "Outcome: NEE rose 1.8% over 5 trading days vs SPY +1.0%. Call was correct (beat/lagged the market as called). Sector fund returned +1.5% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: control pick with no real thesis, so this result is noise by construction.",
+   "takeaway_date": "2026-12-29",
+   "sector_ret": 0.015130353817504716,
+   "excess_sector": 0.0033419377451513466,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -677,20 +717,20 @@
    "inputs_snapshot": "{\"last_close\": 171.12, \"method\": \"seeded random sample of universe\"}",
    "model_version": "random-control-v1",
    "hash": "d42be73060e6b29da10bfa2e8c40b3f7fef7aabf26139a87a1e7e13b583727b6",
-   "status": "open",
-   "entry_date": null,
-   "entry_price": null,
-   "exit_date": null,
-   "exit_price": null,
-   "ret": null,
-   "spy_ret": null,
-   "excess": null,
-   "hit": null,
-   "brier": null,
-   "takeaway": null,
-   "takeaway_date": null,
-   "sector_ret": null,
-   "excess_sector": null,
+   "status": "resolved",
+   "entry_date": "2026-12-22",
+   "entry_price": 174.64157,
+   "exit_date": "2026-12-29",
+   "exit_price": 176.6,
+   "ret": 0.01121399675919088,
+   "spy_ret": 0.010084241143703876,
+   "excess": 0.0011297556154870048,
+   "hit": 1,
+   "brier": 0.25,
+   "takeaway": "Outcome: FANG rose 1.1% over 5 trading days vs SPY +1.0%. Call was correct (beat/lagged the market as called). Sector fund returned +2.9% over the same window. Stated confidence 50% scored Brier 0.250 (0.250 = coin flip). Process: control pick with no real thesis, so this result is noise by construction.",
+   "takeaway_date": "2026-12-29",
+   "sector_ret": 0.028597034381619757,
+   "excess_sector": -0.017383037622428876,
    "traded": true,
    "blocked": null,
    "target": "relative"
@@ -978,6 +1018,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-28."
+  "125 stocks passed the liquidity filter on 2026-12-29."
  ]
 }
