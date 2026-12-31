@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:51:26+00:00",
+ "generated_at": "2026-12-31T02:52:09+00:00",
  "benchmark": "SPY",
  "benchmark_series": [
   [
@@ -57,6 +57,10 @@
   [
    "2026-12-29",
    101931.44
+  ],
+  [
+   "2026-12-30",
+   101013.49
   ]
  ],
  "accounts": {
@@ -113,6 +117,10 @@
     ],
     [
      "2026-12-29",
+     100112.76
+    ],
+    [
+     "2026-12-30",
      100112.76
     ]
    ],
@@ -210,9 +218,13 @@
     [
      "2026-12-29",
      99868.33
+    ],
+    [
+     "2026-12-30",
+     99721.56
     ]
    ],
-   "total_return": -0.0013166999999999485,
+   "total_return": -0.00278440000000002,
    "max_drawdown": -0.005089200000000016,
    "predictions": 8,
    "resolved": 6,
@@ -255,16 +267,6 @@
      "symbol": "CELH",
      "qty": 119.0,
      "avg_cost": 32.93
-    },
-    {
-     "symbol": "CHWY",
-     "qty": 78.0,
-     "avg_cost": 28.15
-    },
-    {
-     "symbol": "MRNA",
-     "qty": 13.0,
-     "avg_cost": 251.68
     },
     {
      "symbol": "REGN",
@@ -331,9 +333,13 @@
     [
      "2026-12-29",
      99752.57
+    ],
+    [
+     "2026-12-30",
+     99632.5
     ]
    ],
-   "total_return": -0.0024742999999999293,
+   "total_return": -0.003674999999999984,
    "max_drawdown": -0.009117899999999901,
    "predictions": 8,
    "resolved": 6,
@@ -373,11 +379,6 @@
    },
    "positions": [
     {
-     "symbol": "FANG",
-     "qty": 29.0,
-     "avg_cost": 174.64
-    },
-    {
      "symbol": "ISRG",
      "qty": 11.0,
      "avg_cost": 435.38
@@ -386,11 +387,6 @@
      "symbol": "JPM",
      "qty": 16.0,
      "avg_cost": 311.55
-    },
-    {
-     "symbol": "NEE",
-     "qty": 60.0,
-     "avg_cost": 82.62
     }
    ]
   },
@@ -452,9 +448,13 @@
     [
      "2026-12-29",
      102366.2
+    ],
+    [
+     "2026-12-30",
+     101484.41
     ]
    ],
-   "total_return": 0.023662000000000072,
+   "total_return": 0.014844100000000138,
    "max_drawdown": -0.039765700000000015,
    "predictions": 0,
    "resolved": 0,
@@ -1018,6 +1018,6 @@
   "Paper results are optimistic: real fills are usually worse. Fill rules here are deliberately pessimistic, but treat results as an upper bound.",
   "Predictions on the same day are correlated, so the honest sample size is the number of distinct days, not the number of predictions.",
   "The AI is switched off. Only the control accounts are running.",
-  "125 stocks passed the liquidity filter on 2026-12-29."
+  "125 stocks passed the liquidity filter on 2026-12-30."
  ]
 }
